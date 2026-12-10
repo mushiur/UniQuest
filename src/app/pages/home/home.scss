@@ -229,14 +229,41 @@
     background: rgba(255, 255, 255, 0.1);
   }
 
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  &__top {
+    display: flex;
+    justify-content: center;
+    padding-bottom: 14px;
+  }
+
+  &__flag {
+    width: 72px;
+    height: 48px;
+    border-radius: 8px;
+    object-fit: cover;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25), 0 6px 14px rgba(0, 0, 0, 0.25);
+    transition: transform 0.25s ease;
+  }
+
+  &:hover &__flag {
+    transform: scale(1.08) rotate(-3deg);
+  }
+
   &__code {
-    margin-bottom: auto;
-    padding-bottom: 22px;
+    position: absolute;
+    top: 12px;
+    right: 14px;
     font-family: var(--font-head);
     font-weight: 800;
-    font-size: 30px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
     line-height: 1;
     color: var(--sky);
+    opacity: 0.8;
   }
 
   &__name {
@@ -253,7 +280,6 @@
   }
 
   &--cta {
-    justify-content: space-between;
     background: var(--sky);
     border-color: var(--sky);
     text-decoration: none;
@@ -270,7 +296,7 @@
     }
 
     .icon {
-      margin-bottom: 22px;
+      margin-bottom: 14px;
     }
   }
 }
@@ -353,55 +379,165 @@
   margin-top: 14px;
 }
 
-/* Stories */
-.story {
-  padding: 0;
-  gap: 0;
-  overflow: hidden;
+/* Stories: coverflow gallery. The active card faces the viewer; neighbours tilt in
+   behind it on both sides, and the rest wait hidden further back. */
+.story__badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--sky-tint);
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+}
 
-  &__photo {
+.gallery {
+  --w: min(580px, 84vw);
+  --shift: 62%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  outline: none;
+  touch-action: pan-y;
+  user-select: none;
+
+  @media (max-width: 640px) {
+    --shift: 74%;
+  }
+
+  &:focus-visible .gallery__item.is-active {
+    outline: 3px solid var(--sky);
+    outline-offset: 4px;
+  }
+
+  &__stage {
+    display: grid;
     width: 100%;
-    aspect-ratio: 16 / 11;
-    object-fit: cover;
+    padding: 24px 0 40px;
+    perspective: 1400px;
+    overflow-x: clip;
+  }
 
-    &--empty {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #e3ecf7;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 500;
+  /* All cards share one grid cell, so the stage is as tall as the tallest card */
+  &__item {
+    grid-area: 1 / 1;
+    justify-self: center;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: var(--w);
+    padding: 32px 36px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    color: var(--ink);
+    box-shadow: 0 18px 40px rgba(11, 58, 110, 0.08);
+    cursor: pointer;
+    transform: translateX(calc(var(--o) * var(--shift))) translateZ(-180px) rotateY(calc(var(--o) * -16deg))
+      scale(0.92);
+    transition: transform 0.7s var(--ease), opacity 0.5s ease, box-shadow 0.5s ease, background 0.5s ease;
+    opacity: 0.75;
+    background: #f8fafd;
+
+    &.is-active {
+      transform: none;
+      opacity: 1;
+      background: #fff;
+      cursor: default;
+      box-shadow: 0 34px 60px -12px rgba(11, 58, 110, 0.28);
+    }
+
+    &.is-far {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(calc(var(--o) * var(--shift) * 0.6)) translateZ(-400px) scale(0.8);
+    }
+
+    @media (max-width: 640px) {
+      padding: 24px;
     }
   }
 
-  &__body {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    padding: 28px;
-  }
-
-  &__quote {
-    font-size: 17px;
-    line-height: 1.6;
-  }
-
-  &__caption {
+  &__top {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+  }
 
-    > span:first-child {
+  &__country {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--navy);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+
+    img {
+      border-radius: 3px;
+      object-fit: cover;
+    }
+  }
+
+  &__mark {
+    margin-top: 6px;
+    height: 34px;
+    font-family: Georgia, serif;
+    font-size: 64px;
+    line-height: 1;
+    color: var(--line);
+  }
+
+  &__quote {
+    font-size: 20px;
+    line-height: 1.55;
+    color: var(--navy-deep);
+
+    @media (max-width: 640px) {
+      font-size: 16px;
+    }
+  }
+
+  &__author {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: auto;
+    padding-top: 14px;
+
+    > span:last-child {
       display: flex;
       flex-direction: column;
       gap: 2px;
     }
   }
 
+  &__avatar {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+    pointer-events: none;
+
+    &--empty {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--sky-tint);
+      color: var(--muted);
+    }
+  }
+
   &__name {
     font-weight: 600;
+    color: var(--navy-deep);
   }
 
   &__meta {
@@ -409,17 +545,60 @@
     color: var(--muted);
   }
 
-  &__badge {
-    flex-shrink: 0;
+  &__controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  &__btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--navy);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    &--prev svg {
+      transform: scaleX(-1);
+    }
+  }
+
+  &__dots {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 0;
     border-radius: 999px;
-    background: var(--sky-tint);
-    color: var(--blue);
-    font-size: 13px;
-    font-weight: 600;
+    background: var(--line);
+    cursor: pointer;
+    transition: width 0.3s ease, background 0.3s ease;
+
+    &.is-active {
+      width: 28px;
+      background: var(--navy);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__item {
+      transition: none;
+    }
   }
 }
 

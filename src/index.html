@@ -17,7 +17,8 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@600;700;800&display=swap"
     />
-    <!-- Styles for the loader shown before Angular starts (the app's own loader then takes over) -->
+    <!-- The one page loader. It sits outside <app-root> so Angular never replaces it;
+         the app's Loader component fades it out and removes it once the page has loaded. -->
     <style>
       .boot-loader {
         position: fixed;
@@ -30,6 +31,11 @@
         background: #0b3a6e;
         color: #fff;
         font-family: 'Montserrat', Arial, sans-serif;
+        transition: opacity 0.4s ease, visibility 0.4s ease;
+      }
+      .boot-loader--hide {
+        opacity: 0;
+        visibility: hidden;
       }
       .boot-loader__ring-wrap {
         position: relative;
@@ -52,6 +58,7 @@
       .boot-loader img {
         height: 50px;
         width: auto;
+        animation: boot-breathe 1.6s ease-in-out infinite;
       }
       .boot-loader__name {
         font-weight: 800;
@@ -72,23 +79,30 @@
           transform: rotate(360deg);
         }
       }
+      @keyframes boot-breathe {
+        50% {
+          transform: scale(0.9);
+        }
+      }
       @media (prefers-reduced-motion: reduce) {
-        .boot-loader__ring {
+        .boot-loader,
+        .boot-loader__ring,
+        .boot-loader img {
           animation: none;
+          transition: none;
         }
       }
     </style>
   </head>
   <body>
-    <app-root>
-      <div class="boot-loader" aria-hidden="true">
-        <span class="boot-loader__ring-wrap">
-          <span class="boot-loader__ring"></span>
-          <img src="images/uniquest-mark-white.png" alt="" width="44" height="50" />
-        </span>
-        <span class="boot-loader__name">UniQuest</span>
-        <span class="boot-loader__sub">Education Ltd.</span>
-      </div>
-    </app-root>
+    <div id="boot-loader" class="boot-loader" aria-hidden="true">
+      <span class="boot-loader__ring-wrap">
+        <span class="boot-loader__ring"></span>
+        <img src="images/uniquest-mark-white.png" alt="" width="44" height="50" />
+      </span>
+      <span class="boot-loader__name">UniQuest</span>
+      <span class="boot-loader__sub">Education Ltd.</span>
+    </div>
+    <app-root></app-root>
   </body>
 </html>

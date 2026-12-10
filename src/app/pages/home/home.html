@@ -99,7 +99,10 @@
     <ul class="grid destinations__grid" style="--min: 150px; --gap: 16px">
       @for (d of destinations; track d.code; let i = $index) {
         <li class="dest" [uqReveal]="(i % 7) * 50">
-          <span class="dest__code" aria-hidden="true">{{ d.code }}</span>
+          <span class="dest__top" aria-hidden="true">
+            <img class="dest__flag" [src]="flagSrc(d.code)" alt="" width="72" height="48" loading="lazy" />
+            <span class="dest__code">{{ d.code }}</span>
+          </span>
           <span class="dest__name">{{ d.name }}</span>
           <span class="dest__region">{{ d.region }}</span>
         </li>
@@ -193,26 +196,74 @@
       <span class="eyebrow">Success stories</span>
       <h2 id="stories-title" class="title">Our students share their visa success stories</h2>
     </div>
-    <div class="grid" style="--min: 300px">
-      @for (story of stories; track $index; let i = $index) {
-        <figure class="card story" [uqReveal]="i * 80">
-          @if (story.photo) {
-            <img class="story__photo" [src]="story.photo" [alt]="story.name" loading="lazy" />
-          } @else {
-            <div class="story__photo story__photo--empty">Student photo</div>
-          }
-          <div class="story__body">
-            <blockquote class="story__quote">“{{ story.quote }}”</blockquote>
-            <figcaption class="story__caption">
-              <span>
-                <span class="story__name">{{ story.name }}</span>
-                <span class="story__meta">{{ story.university }} · {{ story.country }}</span>
-              </span>
+    <div
+      class="gallery"
+      uqReveal
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Student success stories"
+      tabindex="0"
+      (mouseenter)="paused.set(true)"
+      (mouseleave)="paused.set(false)"
+      (focusin)="paused.set(true)"
+      (focusout)="paused.set(false)"
+      (keydown.arrowleft)="step(-1)"
+      (keydown.arrowright)="step(1)"
+      (pointerdown)="dragStart($event)"
+      (pointerup)="dragEnd($event)"
+    >
+      <div class="gallery__stage">
+        @for (story of stories; track $index; let i = $index) {
+          <figure
+            class="gallery__item"
+            [class.is-active]="offset(i) === 0"
+            [class.is-far]="offset(i) > 1 || offset(i) < -1"
+            [style.--o]="offset(i)"
+            [style.z-index]="10 - (offset(i) < 0 ? -offset(i) : offset(i))"
+            [attr.aria-hidden]="offset(i) !== 0"
+            (click)="goTo(i)"
+          >
+            <div class="gallery__top">
+              <span class="gallery__country"><img [src]="storyFlag(story.country)" alt="" width="21" height="14" />{{ story.country }}</span>
               <span class="story__badge"><svg uqIcon="check" [size]="14"></svg>Visa approved</span>
+            </div>
+            <span class="gallery__mark" aria-hidden="true">“</span>
+            <blockquote class="gallery__quote">{{ story.quote }}</blockquote>
+            <figcaption class="gallery__author">
+              @if (story.photo) {
+                <img class="gallery__avatar" [src]="story.photo" alt="" loading="lazy" draggable="false" />
+              } @else {
+                <span class="gallery__avatar gallery__avatar--empty"><svg uqIcon="user" [size]="20"></svg></span>
+              }
+              <span>
+                <span class="gallery__name">{{ story.name }}</span>
+                <span class="gallery__meta">Student, {{ story.university }}</span>
+              </span>
             </figcaption>
-          </div>
-        </figure>
-      }
+          </figure>
+        }
+      </div>
+
+      <div class="gallery__controls">
+        <button type="button" class="gallery__btn gallery__btn--prev" aria-label="Previous story" (click)="step(-1)">
+          <svg uqIcon="arrow" [size]="18"></svg>
+        </button>
+        <div class="gallery__dots">
+          @for (story of stories; track $index; let i = $index) {
+            <button
+              type="button"
+              class="gallery__dot"
+              [class.is-active]="i === activeIndex()"
+              [attr.aria-label]="'Show story ' + (i + 1) + ': ' + story.name"
+              [attr.aria-current]="i === activeIndex()"
+              (click)="goTo(i)"
+            ></button>
+          }
+        </div>
+        <button type="button" class="gallery__btn" aria-label="Next story" (click)="step(1)">
+          <svg uqIcon="arrow" [size]="18"></svg>
+        </button>
+      </div>
     </div>
   </div>
 </section>

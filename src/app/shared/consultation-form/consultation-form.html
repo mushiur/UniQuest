@@ -1,0 +1,87 @@
+<form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="form__grid">
+    <div class="field">
+      <label [for]="id + '-name'">Full name</label>
+      <input [id]="id + '-name'" type="text" formControlName="name" autocomplete="name" placeholder="Your name"
+        [attr.aria-invalid]="showError('name')" [attr.aria-describedby]="showError('name') ? id + '-name-err' : null" />
+      @if (showError('name')) {
+        <span class="field__error" [id]="id + '-name-err'">Please enter your name.</span>
+      }
+    </div>
+
+    <div class="field">
+      <label [for]="id + '-phone'">Phone or WhatsApp</label>
+      <input [id]="id + '-phone'" type="tel" formControlName="phone" autocomplete="tel" placeholder="01XXX-XXXXXX"
+        [attr.aria-invalid]="showError('phone')" [attr.aria-describedby]="showError('phone') ? id + '-phone-err' : null" />
+      @if (showError('phone')) {
+        <span class="field__error" [id]="id + '-phone-err'">Please enter a valid phone number.</span>
+      }
+    </div>
+
+    @if (variant() === 'full') {
+      <div class="field">
+        <label [for]="id + '-email'">Email (optional)</label>
+        <input [id]="id + '-email'" type="email" formControlName="email" autocomplete="email" placeholder="you@example.com"
+          [attr.aria-invalid]="showError('email')" [attr.aria-describedby]="showError('email') ? id + '-email-err' : null" />
+        @if (showError('email')) {
+          <span class="field__error" [id]="id + '-email-err'">Please check your email address.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label [for]="id + '-reach'">Best way to reach you</label>
+        <select [id]="id + '-reach'" formControlName="reach">
+          @for (o of reachOptions; track o) {
+            <option [value]="o">{{ o }}</option>
+          }
+        </select>
+      </div>
+    }
+
+    <div class="field">
+      <label [for]="id + '-service'">I need help with</label>
+      <select [id]="id + '-service'" formControlName="service">
+        @for (o of services; track o) {
+          <option [value]="o">{{ o }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label [for]="id + '-destination'">Preferred destination</label>
+      <select [id]="id + '-destination'" formControlName="destination">
+        @for (o of destinations; track o) {
+          <option [value]="o">{{ o }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <div class="field">
+    <label [for]="id + '-message'">Message (optional)</label>
+    <textarea [id]="id + '-message'" rows="4" formControlName="message"
+      placeholder="Tell us about your plans, education background or questions"></textarea>
+  </div>
+
+  <button class="btn btn--navy form__submit" type="submit" [attr.aria-busy]="state() === 'sending'" [disabled]="state() === 'sending'">
+    @switch (state()) {
+      @case ('sending') {
+        <span class="spinner" aria-hidden="true"></span>Sending
+      }
+      @case ('sent') {
+        <svg uqIcon="check" [size]="18"></svg>Request sent
+      }
+      @default {
+        {{ buttonLabel() }}<svg uqIcon="arrow" [size]="18"></svg>
+      }
+    }
+  </button>
+
+  <p class="form__status" role="status" aria-live="polite">
+    @if (state() === 'sent') {
+      Thank you. A UniQuest counsellor will contact you soon.
+    } @else if (state() === 'error') {
+      Something went wrong. Please call us or message us on WhatsApp.
+    }
+  </p>
+</form>

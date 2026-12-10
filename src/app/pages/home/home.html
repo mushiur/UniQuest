@@ -1,0 +1,294 @@
+<!-- Hero -->
+<section class="hero rings" aria-labelledby="hero-title">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <span class="pill enter" style="--d: 0.05s">
+        <span class="pill__icon"><svg uqIcon="cap" [size]="13"></svg></span>
+        Study &amp; Migration Consultancy in Dhaka
+      </span>
+      <h1 id="hero-title" class="hero__title hero__title--xl enter" style="--d: 0.15s">
+        Study. Work.<br />Settle. <span class="text-sky">Succeed.</span>
+      </h1>
+      <p class="hero__lead enter" style="--d: 0.25s">
+        Trusted support from Dhaka to your global future. UniQuest guides students, professionals and families
+        through admissions, visas, embassy appointments and air travel, all under one roof.
+      </p>
+      <div class="btn-row enter" style="--d: 0.35s">
+        <a class="btn btn--sky" routerLink="/" fragment="contact">Book a consultation<svg uqIcon="arrow" [size]="18"></svg></a>
+        <a class="btn btn--outline" routerLink="/" fragment="destinations">Explore destinations</a>
+      </div>
+      <div class="hero-contact enter" style="--d: 0.45s">
+        <a [href]="contact.phoneHref"><svg uqIcon="phone" [size]="18"></svg>Call {{ contact.phone }}</a>
+        <a [href]="contact.whatsappHref" target="_blank" rel="noopener"><svg uqIcon="chat" [size]="18"></svg>WhatsApp {{ contact.whatsapp }}</a>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <div class="pass float" style="--d: 0.4s" aria-hidden="true">
+        <div class="pass__head">
+          <span class="pass__brand"><img src="images/uniquest-mark-white.png" alt="" width="23" height="26" />UniQuest</span>
+          <span class="pass__kind">BOARDING PASS</span>
+        </div>
+        <div class="pass__route">
+          <span class="pass__label">FROM</span>
+          <span class="pass__place">Dhaka, Bangladesh</span>
+          <span class="pass__flight"><svg uqIcon="plane" [size]="22"></svg><span></span></span>
+          <span class="pass__label">TO</span>
+          <span class="pass__place pass__place--to">Your global future</span>
+        </div>
+        <div class="pass__fields">
+          <div><span class="pass__label">PASSENGER</span><span>You</span></div>
+          <div><span class="pass__label">CLASS</span><span>Study · Work · Family</span></div>
+          <div><span class="pass__label">GATE</span><span>Consultation</span></div>
+          <div><span class="pass__label">SEAT</span><span>One-to-one</span></div>
+        </div>
+        <div class="pass__tear"></div>
+        <div class="pass__stub">
+          <div class="pass__chips">
+            @for (c of passChips; track c) {
+              <span>{{ c }}</span>
+            }
+            <span class="pass__chip-more">+9 more</span>
+          </div>
+          <div class="pass__barcode"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="section" aria-labelledby="services-title">
+  <div class="container">
+    <div class="section-head" uqReveal>
+      <span class="eyebrow">What we do</span>
+      <h2 id="services-title" class="title">Everything your move abroad needs, handled by one team</h2>
+      <p class="lead">
+        Four services that cover the whole journey, so you never have to juggle separate agents for admission, visa,
+        embassy and flights.
+      </p>
+    </div>
+    <div class="grid" style="--min: 260px">
+      @for (s of services; track s.slug; let i = $index) {
+        <article class="card" [uqReveal]="i * 80">
+          <span class="tile service-tile"><svg [uqIcon]="s.icon" [size]="28"></svg></span>
+          <h3 class="card__title">{{ s.name }}</h3>
+          <p class="text card__text">{{ s.summary }}</p>
+          <a class="text-link" [routerLink]="['/services', s.slug]">
+            Learn more<span class="visually-hidden"> about {{ s.name }}</span><svg uqIcon="arrow" [size]="16"></svg>
+          </a>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Destinations -->
+<section id="destinations" class="section section--navy destinations" aria-labelledby="destinations-title">
+  <div class="container">
+    <div class="destinations__head" uqReveal>
+      <div class="section-head">
+        <span class="eyebrow eyebrow--light">Destinations</span>
+        <h2 id="destinations-title" class="title title--light">13 countries. One trusted partner.</h2>
+      </div>
+      <p class="lead lead--light">
+        Study, work and settlement routes across North America, Europe, Oceania and Asia, planned with a counsellor
+        who knows each country's process.
+      </p>
+    </div>
+    <ul class="grid destinations__grid" style="--min: 150px; --gap: 16px">
+      @for (d of destinations; track d.code; let i = $index) {
+        <li class="dest" [uqReveal]="(i % 7) * 50">
+          <span class="dest__code" aria-hidden="true">{{ d.code }}</span>
+          <span class="dest__name">{{ d.name }}</span>
+          <span class="dest__region">{{ d.region }}</span>
+        </li>
+      }
+      <li [uqReveal]="300">
+        <a class="dest dest--cta" routerLink="/" fragment="contact">
+          <svg uqIcon="arrow" [size]="30"></svg>
+          <span class="dest__name">Not sure yet?</span>
+          <span class="dest__region">Let's choose together</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- About -->
+<section id="about" class="section" aria-labelledby="about-title">
+  <div class="container split">
+    <div class="about__media" style="--basis: 520px" uqReveal>
+      <img
+        class="about__image"
+        src="images/uniquest-cover.jpg"
+        width="1600"
+        height="817"
+        loading="lazy"
+        alt="UniQuest Education Ltd. banner: Study. Work. Settle. Succeed., listing the 13 destination countries"
+      />
+      <div class="grid" style="--min: 200px; --gap: 16px">
+        @for (s of stats; track s.label) {
+          <div class="stat">
+            <span class="stat__value">{{ s.value }}</span>
+            <span class="stat__label">{{ s.label }}</span>
+          </div>
+        }
+      </div>
+    </div>
+    <div class="about__copy" [uqReveal]="120">
+      <span class="eyebrow">Why UniQuest</span>
+      <h2 id="about-title" class="title">From your first question to your first day abroad</h2>
+      <p class="text about__intro">
+        UniQuest Education Ltd. is a Dhaka based study and migration consultancy. We sit down with you, understand your
+        goals, and then take care of the paperwork, deadlines and appointments that usually make going abroad stressful.
+      </p>
+      <ul class="points">
+        @for (p of aboutPoints; track p.title) {
+          <li class="point">
+            <span class="tile tile--sm tile--navy"><svg [uqIcon]="p.icon" [size]="22"></svg></span>
+            <span>
+              <span class="point__title">{{ p.title }}</span>
+              <span class="text">{{ p.text }}</span>
+            </span>
+          </li>
+        }
+      </ul>
+      <a class="btn btn--navy about__cta" routerLink="/contact">Talk to a counsellor<svg uqIcon="arrow" [size]="18"></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section id="process" class="section section--light" aria-labelledby="process-title">
+  <div class="container">
+    <div class="section-head" uqReveal>
+      <span class="eyebrow">How it works</span>
+      <h2 id="process-title" class="title">Your journey in five steps</h2>
+      <p class="lead">A clear path from the first conversation to the departure gate, with your counsellor beside you the whole way.</p>
+    </div>
+    <ol class="steps">
+      @for (step of steps; track step.title; let i = $index, last = $last) {
+        <li class="step" [uqReveal]="i * 70">
+          <span class="step__marker">
+            @if (last) {
+              <span class="step__num step__num--done"><svg uqIcon="plane" [size]="24"></svg></span>
+            } @else {
+              <span class="step__num">0{{ i + 1 }}</span>
+            }
+            <span class="step__line" aria-hidden="true"></span>
+          </span>
+          <h3 class="step__title">{{ step.title }}</h3>
+          <p class="step__text">{{ step.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- Success stories -->
+<section id="stories" class="section" aria-labelledby="stories-title">
+  <div class="container">
+    <div class="section-head" uqReveal>
+      <span class="eyebrow">Success stories</span>
+      <h2 id="stories-title" class="title">Our students share their visa success stories</h2>
+    </div>
+    <div class="grid" style="--min: 300px">
+      @for (story of stories; track $index; let i = $index) {
+        <figure class="card story" [uqReveal]="i * 80">
+          @if (story.photo) {
+            <img class="story__photo" [src]="story.photo" [alt]="story.name" loading="lazy" />
+          } @else {
+            <div class="story__photo story__photo--empty">Student photo</div>
+          }
+          <div class="story__body">
+            <blockquote class="story__quote">“{{ story.quote }}”</blockquote>
+            <figcaption class="story__caption">
+              <span>
+                <span class="story__name">{{ story.name }}</span>
+                <span class="story__meta">{{ story.university }} · {{ story.country }}</span>
+              </span>
+              <span class="story__badge"><svg uqIcon="check" [size]="14"></svg>Visa approved</span>
+            </figcaption>
+          </div>
+        </figure>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section section--light" aria-labelledby="faq-title">
+  <div class="container split">
+    <div class="faq__intro" style="--basis: 340px" uqReveal>
+      <span class="eyebrow">FAQ</span>
+      <h2 id="faq-title" class="title">Questions we hear every day</h2>
+      <p class="lead">Can't find your answer here? Message a counsellor on WhatsApp and we will reply.</p>
+      <a class="btn btn--navy" [href]="contact.whatsappHref" target="_blank" rel="noopener"><svg uqIcon="chat" [size]="18"></svg>Ask on WhatsApp</a>
+    </div>
+    <div class="faq__list" style="--basis: 560px">
+      @for (f of faqs; track f.question; let i = $index) {
+        <div class="faq" uqReveal>
+          <h3>
+            <button
+              type="button"
+              class="faq__q"
+              [attr.aria-expanded]="openFaq() === i"
+              [attr.aria-controls]="'faq-a-' + i"
+              (click)="toggleFaq(i)"
+            >
+              {{ f.question }}
+              <span class="faq__icon" [class.faq__icon--open]="openFaq() === i" aria-hidden="true"></span>
+            </button>
+          </h3>
+          @if (openFaq() === i) {
+            <p class="faq__a text" [id]="'faq-a-' + i">{{ f.answer }}</p>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="section rings rings--corner" aria-labelledby="contact-title">
+  <div class="container split">
+    <div class="contact-info" uqReveal>
+      <span class="eyebrow eyebrow--light">Contact</span>
+      <h2 id="contact-title" class="title title--light">Start your journey with UniQuest</h2>
+      <p class="lead lead--light">Visit our Dhaka office or reach us on the channel you prefer. A counsellor will get back to you.</p>
+      <ul class="channels">
+        <li>
+          <span class="tile tile--sm tile--glass"><svg uqIcon="pin" [size]="20"></svg></span>
+          <span><span class="channels__label">Office</span><span class="channels__value">{{ contact.addressFull }}</span></span>
+        </li>
+        <li>
+          <span class="tile tile--sm tile--glass"><svg uqIcon="phone" [size]="20"></svg></span>
+          <span><span class="channels__label">Phone</span><a class="channels__value" [href]="contact.phoneHref">{{ contact.phone }}</a></span>
+        </li>
+        <li>
+          <span class="tile tile--sm tile--glass"><svg uqIcon="chat" [size]="20"></svg></span>
+          <span><span class="channels__label">WhatsApp</span><a class="channels__value" [href]="contact.whatsappHref" target="_blank" rel="noopener">{{ contact.whatsapp }}</a></span>
+        </li>
+        <li>
+          <span class="tile tile--sm tile--glass"><svg uqIcon="mail" [size]="20"></svg></span>
+          <span><span class="channels__label">Email</span><a class="channels__value" [href]="contact.emailHref">{{ contact.email }}</a></span>
+        </li>
+        <li>
+          <span class="tile tile--sm tile--glass"><svg uqIcon="insta" [size]="20"></svg></span>
+          <span><span class="channels__label">Instagram</span><a class="channels__value" [href]="contact.instagramHref" target="_blank" rel="noopener">{{ contact.instagram }}</a></span>
+        </li>
+        <li>
+          <span class="tile tile--sm tile--glass"><svg uqIcon="msg" [size]="20"></svg></span>
+          <span><span class="channels__label">Messenger</span><span class="channels__value">{{ contact.messenger }}</span></span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="form-card" [uqReveal]="120">
+      <h3 class="form-card__title">Request a consultation</h3>
+      <p class="text form-card__sub">Leave your details and we will call you back.</p>
+      <app-consultation-form />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,53 @@
+<div class="topbar">
+  <div class="container topbar__inner">
+    <div class="topbar__group">
+      <span class="topbar__item"><svg uqIcon="pin" [size]="15"></svg>{{ contact.addressShort }}</span>
+      <a class="topbar__item" [href]="contact.phoneHref"><svg uqIcon="phone" [size]="15"></svg>{{ contact.phone }}</a>
+      <a class="topbar__item" [href]="contact.emailHref"><svg uqIcon="mail" [size]="15"></svg>{{ contact.email }}</a>
+    </div>
+    <div class="topbar__social">
+      <a [href]="contact.instagramHref" target="_blank" rel="noopener" aria-label="UniQuest on Instagram"><svg uqIcon="insta" [size]="16"></svg></a>
+      <a [href]="contact.whatsappHref" target="_blank" rel="noopener" aria-label="Chat with UniQuest on WhatsApp"><svg uqIcon="chat" [size]="16"></svg></a>
+      <a routerLink="/contact" aria-label="Contact UniQuest"><svg uqIcon="msg" [size]="16"></svg></a>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header__inner">
+    <a class="brand" routerLink="/" aria-label="UniQuest Education Ltd. home">
+      <img src="images/uniquest-mark-white.png" alt="" width="39" height="44" />
+      <span class="brand__text">
+        <span class="brand__name">UniQuest</span>
+        <span class="brand__sub">Education Ltd.</span>
+      </span>
+    </a>
+
+    <button
+      type="button"
+      class="header__toggle"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="main-nav"
+      (click)="toggleMenu()"
+    >
+      <span class="visually-hidden">{{ menuOpen() ? 'Close menu' : 'Open menu' }}</span>
+      <span class="header__bars" [class.header__bars--open]="menuOpen()" aria-hidden="true"></span>
+    </button>
+
+    <div class="header__panel" [class.header__panel--open]="menuOpen()">
+      <nav id="main-nav" class="nav" aria-label="Main">
+        @for (item of nav; track item.path) {
+          <a
+            class="nav__link"
+            [routerLink]="item.path"
+            routerLinkActive="nav__link--active"
+            [routerLinkActiveOptions]="{ exact: item.path === '/' }"
+            ariaCurrentWhenActive="page"
+            >{{ item.label }}</a
+          >
+        }
+      </nav>
+      <a class="btn btn--sky btn--sm" routerLink="/contact">Book a consultation</a>
+    </div>
+  </div>
+</header>

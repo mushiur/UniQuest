@@ -1,0 +1,165 @@
+@let s = service();
+
+<!-- Hero -->
+<section class="hero hero--overlap rings" aria-labelledby="page-title">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <nav class="breadcrumb enter" style="--d: 0.05s" aria-label="Breadcrumb">
+        <a routerLink="/">Home</a><span aria-hidden="true">/</span><span>Services</span><span aria-hidden="true">/</span>
+        <span aria-current="page">{{ s.name }}</span>
+      </nav>
+      <span class="pill enter" style="--d: 0.12s">
+        <span class="pill__icon"><svg [uqIcon]="s.icon" [size]="13"></svg></span>
+        UniQuest service
+      </span>
+      <h1 id="page-title" class="hero__title enter" style="--d: 0.2s">{{ s.name }}</h1>
+      <p class="hero__lead enter" style="--d: 0.3s">{{ s.lead }}</p>
+      <div class="btn-row enter" style="--d: 0.4s">
+        <a class="btn btn--sky" routerLink="/contact">Book a consultation<svg uqIcon="arrow" [size]="18"></svg></a>
+        <a class="btn btn--outline" [href]="contact.whatsappHref" target="_blank" rel="noopener"><svg uqIcon="chat" [size]="18"></svg>WhatsApp us</a>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <div class="journey float" style="--d: 0.4s">
+        <div class="journey__head">
+          <span class="journey__brand"><img src="images/uniquest-mark-white.png" alt="" width="23" height="26" />UniQuest</span>
+          <span class="journey__kind">YOUR JOURNEY</span>
+        </div>
+        <ol class="journey__steps">
+          @for (j of s.journey; track j.title) {
+            <li class="journey__step">
+              <span class="tile tile--sm"><svg [uqIcon]="j.icon" [size]="24"></svg></span>
+              <span>
+                <span class="journey__title">{{ j.title }}</span>
+                <span class="journey__text">{{ j.text }}</span>
+              </span>
+            </li>
+          }
+        </ol>
+        <div class="journey__foot">
+          <span>{{ s.name }}</span>
+          <a class="text-link" routerLink="/contact">Get started<svg uqIcon="arrow" [size]="16"></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- At a glance -->
+<div class="container overlap enter" style="--d: 0.55s">
+  <dl class="glance">
+    @for (g of s.glance; track g.label) {
+      <div class="glance__item">
+        <dt>{{ g.label }}</dt>
+        <dd>{{ g.value }}</dd>
+      </div>
+    }
+  </dl>
+</div>
+
+<!-- What's included -->
+<section class="section included" aria-labelledby="included-title">
+  <div class="container">
+    <div class="section-head" uqReveal>
+      <span class="eyebrow">What's included</span>
+      <h2 id="included-title" class="title">{{ s.includedTitle }}</h2>
+      <p class="lead">{{ s.includedLead }}</p>
+    </div>
+    <div class="grid" style="--min: 320px">
+      @for (item of s.included; track item.title; let i = $index) {
+        <article class="card" [uqReveal]="(i % 3) * 80">
+          <span class="tile card__tile"><svg [uqIcon]="item.icon" [size]="28"></svg></span>
+          <h3 class="card__title">{{ item.title }}</h3>
+          <p class="text">{{ item.text }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Steps -->
+<section class="section section--light" aria-labelledby="steps-title">
+  <div class="container">
+    <div class="section-head" uqReveal>
+      <span class="eyebrow">How it works</span>
+      <h2 id="steps-title" class="title">{{ s.stepsTitle }}</h2>
+    </div>
+    <ol class="steps">
+      @for (step of s.steps; track step.title; let i = $index, last = $last) {
+        <li class="step" [uqReveal]="i * 70">
+          <span class="step__marker">
+            @if (last) {
+              <span class="step__num step__num--done"><svg uqIcon="check" [size]="24"></svg></span>
+            } @else {
+              <span class="step__num">0{{ i + 1 }}</span>
+            }
+            <span class="step__line" aria-hidden="true"></span>
+          </span>
+          <h3 class="step__title">{{ step.title }}</h3>
+          <p class="step__text">{{ step.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<!-- Documents and audience -->
+<section class="section" aria-labelledby="docs-title">
+  <div class="container split docs">
+    <div class="docs__main" style="--basis: 560px" uqReveal>
+      <span class="eyebrow">Documents</span>
+      <h2 id="docs-title" class="title">Documents you'll usually need</h2>
+      <ul class="checklist">
+        @for (d of s.documents; track d) {
+          <li><span class="checklist__tick"><svg uqIcon="check" [size]="14"></svg></span>{{ d }}</li>
+        }
+      </ul>
+      <p class="note"><svg uqIcon="info" [size]="20"></svg>{{ s.documentsNote }}</p>
+    </div>
+    <div class="docs__side" style="--basis: 380px">
+      <div class="audience rings rings--corner" [uqReveal]="120">
+        <h3 class="audience__title">Who it's for</h3>
+        <ul class="audience__list">
+          @for (a of s.audience; track a) {
+            <li><svg uqIcon="check" [size]="18"></svg>{{ a }}</li>
+          }
+        </ul>
+        <a class="text-link text-link--light" routerLink="/contact">Book a consultation<svg uqIcon="arrow" [size]="16"></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Other services -->
+<section class="section section--light" aria-labelledby="others-title">
+  <div class="container">
+    <div class="section-head" uqReveal>
+      <span class="eyebrow">More from UniQuest</span>
+      <h2 id="others-title" class="title">Explore our other services</h2>
+    </div>
+    <div class="grid" style="--min: 320px">
+      @for (o of others(); track o.slug; let i = $index) {
+        <a class="card other" [routerLink]="['/services', o.slug]" [uqReveal]="i * 80">
+          <span class="tile card__tile"><svg [uqIcon]="o.icon" [size]="28"></svg></span>
+          <span class="card__title">{{ o.name }}</span>
+          <span class="text card__text">{{ o.summary }}</span>
+          <span class="text-link">View service<svg uqIcon="arrow" [size]="16"></svg></span>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Call to action -->
+<section class="section rings cta" aria-labelledby="cta-title">
+  <div class="container cta__inner" uqReveal>
+    <span class="tile tile--navy cta__tile"><svg [uqIcon]="s.icon" [size]="30"></svg></span>
+    <h2 id="cta-title" class="title title--light">{{ s.ctaTitle }}</h2>
+    <p class="lead lead--light">Talk to a UniQuest counsellor in Dhaka. Call us, message us on WhatsApp or book a consultation.</p>
+    <div class="btn-row cta__buttons">
+      <a class="btn btn--sky" routerLink="/contact">Book a consultation<svg uqIcon="arrow" [size]="18"></svg></a>
+      <a class="btn btn--outline" [href]="contact.phoneHref"><svg uqIcon="phone" [size]="18"></svg>Call {{ contact.phone }}</a>
+    </div>
+  </div>
+</section>

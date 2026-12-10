@@ -1,0 +1,48 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="footer__logo" routerLink="/" aria-label="UniQuest Education Ltd. home">
+          <img src="images/uniquest-mark-white.png" alt="" width="35" height="40" />
+          <span>{{ contact.company }}</span>
+        </a>
+        <p>Your trusted partner for hassle-free abroad services. Study, work and settle with support from Dhaka.</p>
+        <div class="footer__social">
+          <a [href]="contact.instagramHref" target="_blank" rel="noopener" aria-label="UniQuest on Instagram"><svg uqIcon="insta" [size]="18"></svg></a>
+          <a [href]="contact.whatsappHref" target="_blank" rel="noopener" aria-label="Chat with UniQuest on WhatsApp"><svg uqIcon="chat" [size]="18"></svg></a>
+          <a [href]="contact.emailHref" aria-label="Email UniQuest"><svg uqIcon="mail" [size]="18"></svg></a>
+          <a [href]="contact.phoneHref" aria-label="Call UniQuest"><svg uqIcon="phone" [size]="18"></svg></a>
+        </div>
+      </div>
+
+      <nav class="footer__col" aria-label="Services">
+        <span class="footer__heading">Services</span>
+        @for (s of services; track s.slug) {
+          <a [routerLink]="['/services', s.slug]">{{ s.name }}</a>
+        }
+      </nav>
+
+      <nav class="footer__col" aria-label="Destinations">
+        <span class="footer__heading">Destinations</span>
+        @for (d of destinations; track d) {
+          <a routerLink="/" fragment="destinations">{{ d }}</a>
+        }
+        <a class="footer__more" routerLink="/" fragment="destinations">All 13 countries</a>
+      </nav>
+
+      <nav class="footer__col" aria-label="Company">
+        <span class="footer__heading">Company</span>
+        <a routerLink="/" fragment="about">About us</a>
+        <a routerLink="/" fragment="process">How it works</a>
+        <a routerLink="/" fragment="stories">Success stories</a>
+        <a routerLink="/" fragment="faq">FAQ</a>
+        <a routerLink="/contact">Contact</a>
+      </nav>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© {{ year }} {{ contact.company }} All rights reserved.</span>
+      <a [href]="contact.websiteHref">{{ contact.website }}</a>
+    </div>
+  </div>
+</footer>

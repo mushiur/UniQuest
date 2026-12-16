@@ -31,6 +31,10 @@ no Node server is needed. After `ng build`, `scripts/postbuild.mjs` writes `site
 **Vercel** (current hosting) reads `vercel.json`: it builds with `npm run build`, serves
 `dist/uniquest-website/browser`, redirects `/page/` to `/page`, and answers unknown addresses with `404.html` and a
 real 404 status.
+`"framework": null` is deliberate: Vercel's Angular preset adds a catch-all that sends every unknown address to
+`index.html` with status 200, which search engines treat as duplicate pages ("soft 404").
+
+**Analytics:** Vercel Web Analytics is started in `src/main.ts`. Turn it on under the project's Analytics tab.
 
 The www → non-www redirect lives **only** in the Vercel dashboard (Settings → Domains), never in `vercel.json`:
 `uniquestbd.com` is connected to Production with no redirect, and `www.uniquestbd.com` redirects to it (301).

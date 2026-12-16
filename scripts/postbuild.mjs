@@ -9,20 +9,22 @@ const dist = 'dist/uniquest-website';
 const browser = join(dist, 'browser');
 
 const { routes } = JSON.parse(readFileSync(join(dist, 'prerendered-routes.json'), 'utf8'));
-const today = new Date().toISOString().slice(0, 10);
 
-const priority = (path) => (path === '/' ? '1.0' : path.startsWith('/services/') ? '0.9' : '0.7');
+/** The page's real last-change date (dateModified in its JSON-LD), or null when it does not state one. */
+function lastModified(path) {
+  const file = join(browser, path === '/' ? 'index.html' : `${path.slice(1)}/index.html`);
+  const match = readFileSync(file, 'utf8').match(/"dateModified":"(\d{4}-\d{2}-\d{2})"/);
+  return match ? match[1] : null;
+}
 
+// Google ignores <priority> and <changefreq>, and only trusts <lastmod> when it is accurate, so lastmod is
+// written only for pages that state when their content last changed (country pages and guides).
 const urls = Object.keys(routes)
-  .sort((a, b) => priority(b) - priority(a) || a.localeCompare(b))
-  .map(
-    (path) => `  <url>
-    <loc>${SITE_URL}${path}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>${priority(path)}</priority>
-  </url>`,
-  );
+  .sort((a, b) => a.length - b.length || a.localeCompare(b))
+  .map((path) => {
+    const lastmod = lastModified(path);
+    return `  <url>\n    <loc>${SITE_URL}${path}</loc>\n${lastmod ? `    <lastmod>${lastmod}</lastmod>\n` : ''}  </url>`;
+  });
 
 writeFileSync(
   join(browser, 'sitemap.xml'),

@@ -18,7 +18,7 @@
   --on-navy-lead: #d6e3f2;
   --on-navy-nav: #e3ecf7;
 
-  --font-head: 'Montserrat', 'Arial', sans-serif;
+  --font-head: 'Montserrat', 'Montserrat Fallback', 'Arial', sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --container: 1264px;
@@ -393,6 +393,19 @@ textarea {
     gap: 22px;
   }
 
+  /* An h1 that wraps the pill and the title: same column and spacing as .hero__copy, no type of its own. */
+  &__heading {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  &__title {
+    display: block;
+  }
+
   &__visual {
     flex: 0 1 440px;
     min-width: 0;
@@ -555,6 +568,13 @@ textarea {
   }
 }
 
+/* Same rise without the fade, for the main heading: it is visible from the first paint (better LCP). */
+@keyframes uq-rise-solid {
+  from {
+    translate: 0 28px;
+  }
+}
+
 @keyframes uq-drop {
   from {
     opacity: 0;
@@ -609,6 +629,10 @@ textarea {
 .enter {
   animation: uq-rise 0.8s var(--ease) both;
   animation-delay: calc(var(--enter-offset, 0s) + var(--d, 0s));
+}
+
+.enter--solid {
+  animation-name: uq-rise-solid;
 }
 
 .float {

@@ -9,10 +9,10 @@
         <span class="pill__icon"><svg uqIcon="pin" [size]="13"></svg></span>
         Visit us in Dhaka
       </span>
-      <h1 id="page-title" class="hero__title enter" style="--d: 0.2s">Talk to UniQuest</h1>
+      <h1 id="page-title" class="hero__title enter" style="--d: 0.2s">Contact UniQuest in Dhaka</h1>
       <p class="hero__lead enter" style="--d: 0.3s">
-        Visit our office, call, or message us on the channel you prefer. A counsellor will help you choose the right
-        route abroad.
+        Visit our office in Dhaka, call, or message us on the channel you prefer. A counsellor will help you choose
+        the right study abroad, visa or migration route.
       </p>
       <div class="btn-row enter" style="--d: 0.4s">
         <a class="btn btn--sky" [href]="contact.phoneHref"><svg uqIcon="phone" [size]="18"></svg>Call {{ contact.phone }}</a>
@@ -72,13 +72,15 @@
             <span class="text">{{ contact.addressFull }}</span>
           </span>
         </div>
-        <div class="office__row">
-          <span class="tile tile--sm tile--navy"><svg uqIcon="clock" [size]="20"></svg></span>
-          <span>
-            <span class="office__heading">Office hours</span>
-            <span class="text">{{ contact.officeHours }}</span>
-          </span>
-        </div>
+        @if (contact.officeHours) {
+          <div class="office__row">
+            <span class="tile tile--sm tile--navy"><svg uqIcon="clock" [size]="20"></svg></span>
+            <span>
+              <span class="office__heading">Office hours</span>
+              <span class="text">{{ contact.officeHours }}</span>
+            </span>
+          </div>
+        }
         <a class="text-link" [href]="contact.mapsHref" target="_blank" rel="noopener">Get directions<svg uqIcon="arrow" [size]="16"></svg></a>
       </div>
     </div>

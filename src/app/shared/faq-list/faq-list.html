@@ -1,0 +1,17 @@
+@for (f of items(); track f.question; let i = $index) {
+  <div class="faq" uqReveal>
+    <h3>
+      <button
+        type="button"
+        class="faq__q"
+        [attr.aria-expanded]="open() === i"
+        [attr.aria-controls]="idPrefix() + '-a-' + i"
+        (click)="toggle(i)"
+      >
+        {{ f.question }}
+        <span class="faq__icon" [class.faq__icon--open]="open() === i" aria-hidden="true"></span>
+      </button>
+    </h3>
+    <p class="faq__a text" [id]="idPrefix() + '-a-' + i" [hidden]="open() !== i">{{ f.answer }}</p>
+  </div>
+}

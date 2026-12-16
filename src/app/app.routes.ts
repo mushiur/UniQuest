@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { visibleCountries, visibleGuides } from './content/registry';
 import { RouteSeo } from './core/seo';
 import { SERVICES } from './data/services';
 
@@ -10,11 +11,11 @@ const seo = (value: RouteSeo) => ({ seo: value });
 export const routes: Routes = [
   {
     path: '',
-    title: `${BRAND} | Study Abroad & Visa Consultancy in Dhaka`,
+    title: `Education Consultancy in Bangladesh | ${BRAND}`,
     data: seo({
       kind: 'home',
       description:
-        'Study abroad & migration consultancy in Dhaka. UniQuest handles admissions, student visas, air tickets, family migration and embassy dates for 13 countries.',
+        'Education and study abroad consultancy in Dhaka, Bangladesh. Admissions, student visas, air tickets, family migration and embassy appointments for 13 countries.',
     }),
     loadComponent: () => import('./pages/home/home').then((m) => m.Home),
   },
@@ -27,14 +28,42 @@ export const routes: Routes = [
   })),
   {
     path: 'contact',
-    title: `Contact Us | ${BRAND}, Dhaka`,
+    title: `Contact UniQuest | Education Consultancy in Dhaka`,
     data: seo({
       kind: 'contact',
       description:
-        "Call, WhatsApp or visit UniQuest Education Ltd. at Bari Momen's Heights, Road 12, Dhaka 1213 to book your study abroad, visa or migration consultation.",
+        "Visit, call or WhatsApp UniQuest Education Ltd. at Bari Momen's Heights, Road 12, Dhaka 1213 to book a study abroad, visa or migration consultation.",
     }),
     loadComponent: () => import('./pages/contact/contact').then((m) => m.ContactPage),
   },
+  // Country pages, e.g. /study-in/uk, and guides, e.g. /guides/<slug>. Only approved content gets a route in
+  // a production build (drafts appear in local development only); see src/app/content/content.ts.
+  ...visibleCountries().map((c) => ({
+    path: `study-in/${c.slug}`,
+    title: `${c.metaTitle} | ${BRAND}`,
+    data: { contentKind: 'country', slug: c.slug, ...seo({ kind: 'country' }) },
+    loadComponent: () => import('./pages/content-page/content-page').then((m) => m.ContentPage),
+  })),
+  ...(visibleGuides().length
+    ? [
+        {
+          path: 'guides',
+          title: `Study Abroad Guides for Bangladeshi Students | ${BRAND}`,
+          data: seo({
+            kind: 'guides',
+            description:
+              'Guides for students in Bangladesh on university admission, student visas, English tests, costs and embassy appointments, checked against official sources.',
+          }),
+          loadComponent: () => import('./pages/guides/guides').then((m) => m.GuidesPage),
+        },
+      ]
+    : []),
+  ...visibleGuides().map((g) => ({
+    path: `guides/${g.slug}`,
+    title: `${g.metaTitle} | ${BRAND}`,
+    data: { contentKind: 'guide', slug: g.slug, ...seo({ kind: 'guide' }) },
+    loadComponent: () => import('./pages/content-page/content-page').then((m) => m.ContentPage),
+  })),
   // Unknown addresses show a "not found" page (marked noindex) instead of quietly showing the home page,
   // which search engines would treat as duplicate content.
   {

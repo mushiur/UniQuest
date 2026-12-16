@@ -24,8 +24,12 @@
 
       <nav class="footer__col" aria-label="Destinations">
         <span class="footer__heading">Destinations</span>
-        @for (d of destinations; track d) {
-          <a routerLink="/" fragment="destinations">{{ d }}</a>
+        @for (d of destinations; track d.code) {
+          @if (countryPath(d.code); as path) {
+            <a [routerLink]="path">{{ d.name }}</a>
+          } @else {
+            <a routerLink="/" fragment="destinations">{{ d.name }}</a>
+          }
         }
         <a class="footer__more" routerLink="/" fragment="destinations">All 13 countries</a>
       </nav>
@@ -34,7 +38,9 @@
         <span class="footer__heading">Company</span>
         <a routerLink="/" fragment="about">About us</a>
         <a routerLink="/" fragment="process">How it works</a>
-        <a routerLink="/" fragment="stories">Success stories</a>
+        @if (show.stories) {
+          <a routerLink="/" fragment="stories">Success stories</a>
+        }
         <a routerLink="/" fragment="faq">FAQ</a>
         <a routerLink="/contact">Contact</a>
       </nav>

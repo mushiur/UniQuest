@@ -1,4 +1,5 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
+import { visibleCountries, visibleGuides } from './content/registry';
 import { SERVICES } from './data/services';
 
 /**
@@ -7,7 +8,14 @@ import { SERVICES } from './data/services';
  * Unknown addresses fall back to the browser-rendered "not found" page (index.csr.html).
  */
 export const serverRoutes: ServerRoute[] = [
-  ...['', 'contact', ...SERVICES.map((s) => `services/${s.slug}`)].map((path) => ({
+  ...[
+    '',
+    'contact',
+    ...SERVICES.map((s) => `services/${s.slug}`),
+    ...visibleCountries().map((c) => `study-in/${c.slug}`),
+    ...(visibleGuides().length ? ['guides'] : []),
+    ...visibleGuides().map((g) => `guides/${g.slug}`),
+  ].map((path) => ({
     path,
     renderMode: RenderMode.Prerender as const,
   })),

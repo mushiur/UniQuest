@@ -12,7 +12,7 @@
         <span class="pill__icon"><svg [uqIcon]="s.icon" [size]="13"></svg></span>
         UniQuest service
       </span>
-      <h1 id="page-title" class="hero__title enter" style="--d: 0.2s">{{ s.name }}</h1>
+      <h1 id="page-title" class="hero__title enter" style="--d: 0.2s">{{ s.h1 }}</h1>
       <p class="hero__lead enter" style="--d: 0.3s">{{ s.lead }}</p>
       <div class="btn-row enter" style="--d: 0.4s">
         <a class="btn btn--sky" routerLink="/contact">Book a consultation<svg uqIcon="arrow" [size]="18"></svg></a>
@@ -148,6 +148,17 @@
         </a>
       }
     </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" aria-labelledby="faq-title">
+  <div class="container faq-section">
+    <div class="section-head" uqReveal>
+      <span class="eyebrow">FAQ</span>
+      <h2 id="faq-title" class="title">{{ s.name }}: common questions</h2>
+    </div>
+    <app-faq-list [items]="s.faqs" idPrefix="service-faq" />
   </div>
 </section>
 

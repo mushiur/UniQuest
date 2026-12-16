@@ -2,13 +2,15 @@ import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
 import { ActivatedRouteSnapshot, NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
+import { isApproved } from '../content/content';
+import { findContent } from '../content/registry';
 import { findService } from '../data/services';
 import { PageKind, SITE_NAME, SITE_URL, SOCIAL_IMAGE, structuredData } from './structured-data';
 
 /** What each route puts in `data.seo` (see app.routes.ts). */
 export interface RouteSeo {
   kind: PageKind;
-  /** Search result and social preview text. Service pages use their `metaDescription` instead. */
+  /** Search result and social preview text. Service, country and guide pages use their own `metaDescription`. */
   description?: string;
 }
 
@@ -33,17 +35,19 @@ export class Seo {
 
     const seo: RouteSeo = route.data['seo'] ?? { kind: 'not-found' };
     const service = seo.kind === 'service' ? findService(route.data['slug']) : undefined;
+    const content = route.data['contentKind'] ? findContent(route.data['contentKind'], route.data['slug']) : undefined;
     const title = route.title ?? SITE_NAME;
-    const description = service?.metaDescription ?? seo.description ?? '';
+    const description = service?.metaDescription ?? content?.content.metaDescription ?? seo.description ?? '';
     const path = this.router.url.split(/[?#]/)[0];
     const url = SITE_URL + (path === '/' ? '/' : path.replace(/\/$/, ''));
-    const indexable = seo.kind !== 'not-found';
+    // Drafts (local preview only) and the not-found page must never be indexed.
+    const indexable = seo.kind !== 'not-found' && (!content || isApproved(content.content));
 
     this.setName('description', description);
     this.setName('robots', indexable ? 'index, follow, max-image-preview:large, max-snippet:-1' : 'noindex, follow');
     this.setLink('canonical', indexable ? url : null);
 
-    this.setProperty('og:type', 'website');
+    this.setProperty('og:type', seo.kind === 'guide' ? 'article' : 'website');
     this.setProperty('og:site_name', SITE_NAME);
     this.setProperty('og:locale', 'en_US');
     this.setProperty('og:title', title);
@@ -62,7 +66,7 @@ export class Seo {
     this.setName('twitter:image', SOCIAL_IMAGE.url);
     this.setName('twitter:image:alt', SOCIAL_IMAGE.alt);
 
-    this.setJsonLd(structuredData({ kind: seo.kind, url, title, description, service }));
+    this.setJsonLd(indexable ? structuredData({ kind: seo.kind, url, title, description, service, content }) : null);
   }
 
   private setName(name: string, content: string): void {

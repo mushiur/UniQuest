@@ -8,16 +8,18 @@ import {
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ABOUT_POINTS, CONTACT, DESTINATIONS, FAQS, flagSrc, HOME_STEPS, STATS, STORIES } from '../../data/site';
+import { ABOUT_POINTS, CONTACT, DESTINATIONS, FAQS, flagSrc, HOME_STEPS, SHOW, STATS, STORIES } from '../../data/site';
 import { SERVICES } from '../../data/services';
+import { countryPath } from '../../content/registry';
 import { ConsultationForm } from '../../shared/consultation-form/consultation-form';
 import { EnterOffset } from '../../shared/enter-offset';
+import { FaqList } from '../../shared/faq-list/faq-list';
 import { Icon } from '../../shared/icon';
 import { Reveal } from '../../shared/reveal.directive';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, Icon, Reveal, ConsultationForm],
+  imports: [RouterLink, Icon, Reveal, ConsultationForm, FaqList],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './home.html',
   styleUrl: './home.scss',
@@ -30,6 +32,7 @@ export class Home {
   protected readonly services = SERVICES;
   protected readonly destinations = DESTINATIONS;
   protected readonly flagSrc = flagSrc;
+  protected readonly countryPath = countryPath;
   protected storyFlag(country: string): string {
     const code = DESTINATIONS.find((d) => d.name === country)?.code;
     return code ? flagSrc(code) : '';
@@ -39,14 +42,11 @@ export class Home {
   protected readonly steps = HOME_STEPS;
   protected readonly stories = STORIES;
   protected readonly faqs = FAQS;
+  protected readonly show = SHOW;
+  /** Each section needs its switch on and real entries. */
+  protected readonly showStats = SHOW.stats && STATS.length > 0;
+  protected readonly showStories = SHOW.stories && STORIES.length > 0;
   protected readonly passChips = ['USA', 'UK', 'Canada', 'Australia'];
-
-  /** Index of the open FAQ item, or -1 when all are closed. */
-  protected readonly openFaq = signal(0);
-
-  protected toggleFaq(index: number): void {
-    this.openFaq.update((open) => (open === index ? -1 : index));
-  }
 
   /** Stories gallery: unbounded step count; activeIndex wraps it to a story. */
   protected readonly turn = signal(0);
@@ -61,7 +61,7 @@ export class Home {
   constructor() {
     const destroyRef = inject(DestroyRef);
     afterNextRender(() => {
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!this.showStories || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const timer = setInterval(() => {
         if (!this.paused() && !document.hidden) this.step(1);
       }, 4500);

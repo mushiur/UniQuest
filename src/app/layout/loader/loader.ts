@@ -1,11 +1,22 @@
-import { ChangeDetectionStrategy, Component, afterNextRender } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DOCUMENT,
+  PLATFORM_ID,
+  afterNextRender,
+  inject,
+} from '@angular/core';
+import { isPlatformServer } from '@angular/common';
 
 const FADE_MS = 400;
 
 /**
- * Hides the full screen loader from index.html as soon as the page has loaded. That loader is
- * the only one: it lives outside <app-root>, so its spinner keeps turning without a restart
- * while Angular boots, and this component just fades it out and removes it.
+ * Controls the full screen loader from index.html (#boot-loader).
+ *
+ * - Prerendered pages: the loader is removed while the page is rendered at build time, so visitors see the
+ *   finished page immediately instead of a cover screen (better Largest Contentful Paint).
+ * - Pages the browser renders itself (the 404 fallback): the loader covers the empty page while Angular
+ *   starts, then fades out as soon as the page has loaded.
  */
 @Component({
   selector: 'app-loader',
@@ -14,6 +25,10 @@ const FADE_MS = 400;
 })
 export class Loader {
   constructor() {
+    if (isPlatformServer(inject(PLATFORM_ID))) {
+      inject(DOCUMENT).getElementById('boot-loader')?.remove();
+      return;
+    }
     afterNextRender(() => {
       const el = document.getElementById('boot-loader');
       if (!el) return;

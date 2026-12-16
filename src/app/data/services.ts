@@ -1,5 +1,5 @@
 import { IconName } from '../shared/icon';
-import { Feature, Step } from './site';
+import { Faq, Feature, Step } from './site';
 
 export interface JourneyStep {
   title: string;
@@ -11,6 +11,8 @@ export interface ServiceInfo {
   slug: string;
   name: string;
   icon: IconName;
+  /** Page heading. `name` stays the short label used in menus, cards and breadcrumbs. */
+  h1: string;
   /** One line used on cards that link to this service. */
   summary: string;
   /** Search result title (before the brand), around 40–55 characters. */
@@ -29,18 +31,27 @@ export interface ServiceInfo {
   documentsNote: string;
   audience: string[];
   ctaTitle: string;
+  /** Questions shown on the page. Keep answers general unless a fact is checked against an official source. */
+  faqs: Faq[];
 }
+
+const NO_GUARANTEE: Faq = {
+  question: 'Can you guarantee my visa?',
+  answer:
+    'No one can. Embassies and immigration authorities make every visa decision. What we do is make sure your file is complete, consistent and submitted on time, which avoids the most common reasons for delays and refusals.',
+};
 
 // Service details follow common consultancy practice. Check each item against what UniQuest offers.
 export const SERVICES: ServiceInfo[] = [
   {
     slug: 'study-abroad',
     name: 'Study Abroad',
+    h1: 'Study Abroad from Bangladesh',
     icon: 'cap',
     summary: 'Course and university selection, applications, offer letters and student visa files for 13 destinations.',
-    metaTitle: 'Study Abroad Consultancy in Dhaka',
+    metaTitle: 'Study Abroad Consultancy in Bangladesh',
     metaDescription:
-      'Study abroad from Bangladesh with UniQuest, Dhaka: university selection, admission, offer letters and student visa files for USA, UK, Canada, Australia and Europe.',
+      'Study abroad from Bangladesh with UniQuest in Dhaka: course and university selection, admission, offer letters and student visa files for 13 countries.',
     lead: 'Find the right course and university in one of 13 countries. We handle the applications, offer letter follow-up and student visa file with you, step by step.',
     journey: [
       { title: 'Course shortlist', text: 'Matched to your profile', icon: 'search' },
@@ -89,13 +100,36 @@ export const SERVICES: ServiceInfo[] = [
       'Anyone who wants help with the student visa',
     ],
     ctaTitle: 'Ready to plan your studies abroad?',
+    faqs: [
+      {
+        question: 'When should I start planning to study abroad?',
+        answer:
+          'Start as early as you can, ideally around a year before the intake you want. That leaves time for English tests, applications, offer letters, the student visa and finding accommodation without rushing.',
+      },
+      {
+        question: 'Can you help me find a university that fits my budget?',
+        answer:
+          'Yes. We start with your results, English score and budget, then shortlist countries, universities and courses that fit them, so you only spend application fees where you have a real chance.',
+      },
+      {
+        question: 'Do you guarantee admission?',
+        answer:
+          'No. Each university makes its own admission decision. We make sure your applications are complete, well presented and submitted before the deadlines, and we follow up until you hear back.',
+      },
+      {
+        question: 'Do you also help with the student visa?',
+        answer:
+          'Yes. Once you accept an offer, we prepare and review your student visa file, help with the embassy or visa centre appointment and book your flight after the visa is approved.',
+      },
+    ],
   },
   {
     slug: 'visa-air-ticketing',
     name: 'Visa & Air Ticketing',
+    h1: 'Visa Processing & Air Ticketing',
     icon: 'plane',
     summary: 'Visa file preparation and document review, plus air tickets booked for your travel date.',
-    metaTitle: 'Visa & Air Ticketing Service in Dhaka',
+    metaTitle: 'Visa & Air Ticketing in Dhaka, Bangladesh',
     metaDescription:
       'Visa file preparation, document review and air ticket booking in Dhaka. UniQuest prepares your visa application and books your flight once the visa is approved.',
     lead: 'Visa files prepared and reviewed with care, then your flight booked for the date you need once the visa is approved. One team, from paperwork to boarding pass.',
@@ -146,15 +180,34 @@ export const SERVICES: ServiceInfo[] = [
       'Travellers who want visa and ticket handled together',
     ],
     ctaTitle: 'Need a visa file you can trust?',
+    faqs: [
+      {
+        question: 'Which visas can you help with?',
+        answer:
+          'We prepare files for students with an offer letter, workers with a job offer, family members joining a relative abroad and travellers. Your counsellor first checks which visa category fits your purpose.',
+      },
+      {
+        question: 'When do you book my air ticket?',
+        answer:
+          'Once your visa is approved, so you never pay for a flight you cannot use. We book the date and route you need.',
+      },
+      {
+        question: 'How long does a visa decision take?',
+        answer:
+          'It depends on the country, the visa type and the time of year. Your counsellor tells you the processing time the embassy currently publishes, so you can plan your travel date.',
+      },
+      NO_GUARANTEE,
+    ],
   },
   {
     slug: 'family-migration',
     name: 'Family Migration',
+    h1: 'Family Migration & Dependant Visas',
     icon: 'users',
     summary: 'Spouse and dependant visa guidance so your family can join you abroad.',
-    metaTitle: 'Family & Dependant Visa from Bangladesh',
+    metaTitle: 'Family Migration Consultancy in Bangladesh',
     metaDescription:
-      'Spouse and dependant visa support from Dhaka. UniQuest prepares family migration files, relationship and sponsor documents so your family can join you abroad.',
+      'Family migration consultancy in Dhaka: spouse and dependant visa files, relationship and sponsor documents, and travel so your family can join you abroad.',
     lead: 'Bring your spouse and children to join you abroad. We prepare dependant visa files carefully and make sure every relationship document is in order.',
     journey: [
       { title: 'Eligibility check', text: 'Who can join you', icon: 'search' },
@@ -203,16 +256,35 @@ export const SERVICES: ServiceInfo[] = [
       'Families planning to settle together',
     ],
     ctaTitle: 'Ready to bring your family together?',
+    faqs: [
+      {
+        question: 'Who counts as a dependant?',
+        answer:
+          "Usually a spouse or partner and children below a certain age, but every country sets its own definition, and the rules can depend on the sponsor's visa. We check this for your destination first.",
+      },
+      {
+        question: 'Can my family apply together with me?',
+        answer:
+          'It depends on the destination and the visa. Some routes let dependants apply with the main applicant, some only later, and some do not allow dependants at all. We confirm the rules before anyone applies.',
+      },
+      {
+        question: 'Do our documents need to be translated?',
+        answer:
+          'Documents that are not in English, or in the language the embassy asks for, usually need a certified translation. We tell you which of your documents need one.',
+      },
+      NO_GUARANTEE,
+    ],
   },
   {
     slug: 'embassy-date-booking',
     name: 'Embassy Date Booking',
+    h1: 'Embassy Appointment Booking',
     icon: 'calendar',
-    summary: 'Embassy and visa centre appointments secured, with your file checked before the day.',
-    metaTitle: 'Embassy Appointment Date Booking in Dhaka',
+    summary: 'Help booking embassy and visa centre appointments through the official system, with your file checked before the day.',
+    metaTitle: 'Embassy Appointment Booking Help in Dhaka',
     metaDescription:
-      'Embassy and visa centre appointment booking in Dhaka. UniQuest secures your embassy date and checks your file so you arrive with every document in order.',
-    lead: 'Appointment slots at embassies and visa centres can be hard to find. We book your date and make sure you arrive with a complete, well organised file.',
+      'Help booking embassy and visa centre appointments in Dhaka through the official channels, with a full file check so you arrive with every document in order.',
+    lead: "Embassy and visa centre appointments are booked through each mission's official system, and suitable dates can be hard to find. We help you book through the right channel and make sure you arrive with a complete, well organised file.",
     journey: [
       { title: 'Slot booked', text: 'Embassy or visa centre', icon: 'calendar' },
       { title: 'File checked', text: 'Nothing missing', icon: 'filecheck' },
@@ -225,9 +297,9 @@ export const SERVICES: ServiceInfo[] = [
       { label: 'First step', value: 'A consultation' },
     ],
     includedTitle: 'Your appointment secured and your file ready',
-    includedLead: 'We do more than find a slot. We make sure the appointment goes smoothly from the moment you walk in.',
+    includedLead: 'We do more than help with the booking. We make sure the appointment goes smoothly from the moment you walk in.',
     included: [
-      { icon: 'calendar', title: 'Slot booking', text: 'We secure an appointment date at the embassy or visa application centre.' },
+      { icon: 'calendar', title: 'Booking support', text: "We help you book your date through the embassy or visa application centre's official booking system." },
       { icon: 'mail', title: 'Booking confirmation', text: 'Your confirmation and appointment details shared with you clearly.' },
       { icon: 'filecheck', title: 'File check', text: 'A full review of your documents before the appointment so nothing is missing.' },
       { icon: 'scan', title: 'Biometrics guidance', text: 'What to expect at biometrics and submission, and what to bring with you.' },
@@ -237,7 +309,7 @@ export const SERVICES: ServiceInfo[] = [
     stepsTitle: 'From slot search to appointment day',
     steps: [
       { title: 'Share details', text: 'Tell us your visa type, destination and preferred dates.' },
-      { title: 'Slot search', text: 'We look for the earliest suitable appointment for you.' },
+      { title: 'Slot search', text: 'We look for the earliest suitable date in the official booking system.' },
       { title: 'Booked', text: 'Your appointment is confirmed and the details shared.' },
       { title: 'File check', text: 'We review your documents and prepare you for the day.' },
       { title: 'Appointment', text: 'You arrive on time with a complete, organised file.' },
@@ -260,6 +332,28 @@ export const SERVICES: ServiceInfo[] = [
       'Anyone who wants their file checked before the day',
     ],
     ctaTitle: 'Need an embassy date?',
+    faqs: [
+      {
+        question: 'Do I have to pay for the appointment itself?',
+        answer:
+          'Visa fees are paid to the embassy or its visa centre. VFS Global, which runs many visa application centres, says booking an appointment is free and warns against anyone who asks for payment to book one. Always book through the official channel.',
+      },
+      {
+        question: 'Can you get me an earlier date?',
+        answer:
+          'No one can promise a specific date: embassies and visa centres release appointments themselves. We help you book through the official system and keep looking for a suitable earlier date where the system allows rescheduling.',
+      },
+      {
+        question: 'Do I need to attend in person?',
+        answer:
+          'In most cases, yes. Applicants usually attend in person to submit documents and give fingerprints and a photo. Your counsellor confirms what your embassy requires.',
+      },
+      {
+        question: 'What should I bring on the day?',
+        answer:
+          'Your passport, the appointment confirmation, the application form or reference number, the fee receipt, photos to the required size and the supporting documents for your visa type, with copies. We check the full list with you before the day.',
+      },
+    ],
   },
 ];
 

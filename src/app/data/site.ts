@@ -21,20 +21,43 @@ export const CONTACT = {
   instagram: '@uniquestbd',
   instagramHref: 'https://instagram.com/uniquestbd',
   messenger: 'UniQuest Education',
-  // TODO: add the Facebook page link, e.g. 'https://m.me/<page-name>'
+  // OWNER TO CONFIRM: the Facebook page / Messenger link, e.g. 'https://m.me/<page-name>'. Empty = not shown.
   messengerHref: '',
   website: 'uniquestbd.com',
   websiteHref: 'https://uniquestbd.com',
-  // TODO: sample office hours; replace with the real ones (and update `openingHours` below to match)
-  officeHours: 'Sat–Thu, 10:00 AM – 7:00 PM',
-  /** The same hours in machine-readable form, used for Google's business info (structured data). */
-  openingHours: {
-    days: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
-    opens: '10:00',
-    closes: '19:00',
-  },
+  // OWNER TO CONFIRM: the office's neighbourhood (for example 'Banani'). Empty = the site only says "Dhaka".
+  neighbourhood: '',
+  // OWNER TO CONFIRM: real office hours, as shown to visitors, e.g. 'Sat–Thu, 10:00 AM – 7:00 PM'.
+  // Empty = the hours are hidden on the site and left out of Google's business info.
+  officeHours: '',
+  /** The same hours in machine-readable form for Google (structured data). Set together with `officeHours`. */
+  openingHours: null as null | { days: string[]; opens: string; closes: string },
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=Bari+Momen's+Heights+Plot+157+Road+12+Dhaka+1213",
+};
+
+/**
+ * Facts about the business that need the owner's confirmation before they appear anywhere on the site.
+ * Each one is left out of the pages and the structured data while it is empty.
+ */
+export const BUSINESS = {
+  // OWNER TO CONFIRM: year the company was founded, e.g. 2018.
+  foundingYear: null as number | null,
+  // OWNER TO CONFIRM: trade licence or company registration number, as it may be published.
+  registration: '',
+  // OWNER TO CONFIRM: memberships, accreditations or official agent agreements (name + link), only genuine ones.
+  accreditations: [] as { name: string; url: string }[],
+};
+
+/**
+ * Sections that stay hidden until their content is genuine.
+ * The statistics and success stories start empty. The earlier samples are kept in samples.ts (never shown
+ * on the site). Add real figures, and real stories published with each student's permission, then switch on.
+ * A section appears only when its switch is on and its list below has real entries.
+ */
+export const SHOW = {
+  stats: false,
+  stories: false,
 };
 
 export interface NavItem {
@@ -124,13 +147,8 @@ export interface Stat {
   label: string;
 }
 
-// TODO: these are sample figures; replace with real ones before launch.
-export const STATS: Stat[] = [
-  { value: '13', label: 'Destination countries' },
-  { value: '1,200+', label: 'Students guided' },
-  { value: '850+', label: 'Visas approved' },
-  { value: '8', label: 'Years of experience' },
-];
+// Real, verifiable figures only. Empty = the statistics stay hidden. Samples for layout previews are in samples.ts.
+export const STATS: Stat[] = [];
 
 export interface Step {
   title: string;
@@ -154,65 +172,9 @@ export interface Story {
   photo: string;
 }
 
-// TODO: sample stories; replace with real students and photos (with their permission).
-export const STORIES: Story[] = [
-  {
-    name: 'Tanvir Ahmed',
-    university: 'University of Toronto',
-    country: 'Canada',
-    quote:
-      'From shortlisting universities to my visa interview, UniQuest guided me at every step. I never felt lost in the process.',
-    photo: 'images/stories/story-1.jpg',
-  },
-  {
-    name: 'Nusrat Jahan',
-    university: 'Monash University',
-    country: 'Australia',
-    quote:
-      'My counsellor reviewed every document before submission. The visa came through on the first try, and they even booked my flight.',
-    photo: 'images/stories/story-2.jpg',
-  },
-  {
-    name: 'Arif Hossain',
-    university: 'Vilnius University',
-    country: 'Lithuania',
-    quote:
-      'I had no idea Europe could be this affordable. UniQuest showed me options I had never considered and handled the embassy date for me.',
-    photo: 'images/stories/story-3.jpg',
-  },
-  {
-    name: 'Sadia Islam',
-    university: 'New York University',
-    country: 'USA',
-    quote:
-      'The F-1 interview scared me the most. UniQuest ran two mock interviews with me, and on the day I answered every question with confidence.',
-    photo: 'images/stories/story-4.jpg',
-  },
-  {
-    name: 'Rakib Hasan',
-    university: 'University of Nebraska–Lincoln',
-    country: 'USA',
-    quote:
-      'They helped me find a university with a strong scholarship that fit my budget. My I-20 and SEVIS fee were sorted without any confusion.',
-    photo: 'images/stories/story-5.jpg',
-  },
-  {
-    name: 'Farzana Akter',
-    university: 'Arizona State University',
-    country: 'USA',
-    quote:
-      'My bank statement and sponsor documents were checked line by line. I got my US student visa on the first attempt.',
-    photo: 'images/stories/story-6.jpg',
-  },
-  {
-    name: 'Mahmud Chowdhury',
-    university: 'George Washington University',
-    country: 'USA',
-    quote:
-      'Embassy date, visa file and air ticket, all handled by one team. I just had to pack my bags and fly to Washington, D.C.',
-    photo: 'images/stories/story-7.jpg',
-  },
-];
+// Real success stories only, each published with the student's written permission (photo under public/images/).
+// Empty = the section stays hidden. Samples for layout previews are in samples.ts.
+export const STORIES: Story[] = [];
 
 export interface Faq {
   question: string;
@@ -233,12 +195,21 @@ export const FAQS: Faq[] = [
   {
     question: 'Can you book my embassy appointment date?',
     answer:
-      'Yes. Embassy date booking is one of our core services. We secure the appointment and help you prepare a complete file for the day.',
+      'Yes. We help you book your appointment through the embassy or visa centre\'s official booking system, then check your file so it is complete for the day.',
   },
   {
     question: 'Do you arrange air tickets after the visa?',
     answer:
       'Yes. Once your visa is approved, our ticketing team books your flight for the date you need, so there is no need for a separate travel agent.',
+  },
+  {
+    question: 'Do I need IELTS to study abroad?',
+    answer:
+      'Most universities ask for proof of English, and IELTS is the most widely accepted test. Some accept other tests or earlier English-medium study instead. The score and the accepted tests depend on the country, university and course, so your counsellor checks the exact requirement for each application.',
+  },
+  {
+    question: 'Where is the UniQuest office?',
+    answer: `Our office is at ${CONTACT.addressFull}. You can visit us, call ${CONTACT.phone} or message us on WhatsApp before you come.`,
   },
   {
     question: 'How do I get started?',

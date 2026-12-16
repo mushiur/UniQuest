@@ -69,6 +69,23 @@ if the dashboard ever points the other way.
       `submit()` with a real request (your own API, Formspree, or a Google Sheet via Apps Script).
 - [ ] Check the map pin on the Contact page (`src/app/pages/contact/contact.html`).
 
+## Country pages and guides
+
+Country pages (`/study-in/<country>`) and guides (`/guides/<slug>`) live in `src/app/content/`, one file per page.
+
+1. Write the page as a file under `content/countries/` or `content/guides/`. Every visa, fee or requirement
+   fact must come from an official source listed in its `sources`, with the date it was checked.
+2. List it in `content/drafts.ts`. Drafts appear only in local preview (`npm start`), under a "Draft" banner
+   and noindex. The production build swaps in `drafts.prod.ts`, so drafts never reach the live site.
+3. An authorised UniQuest representative reviews it. Then set `review` (status `'approved'`, `reviewedBy`,
+   `reviewedOn`) and `published`, and move the import from `drafts.ts` to `published.ts`.
+4. `npm run build`: the page is prerendered, added to the sitemap with its `updated` date, and linked from
+   the home page destinations and the footer.
+
+Sections that stay hidden until their data is genuine: statistics and success stories (`SHOW` in
+`src/app/data/site.ts`). Business facts awaiting the owner's confirmation are marked `OWNER TO CONFIRM` in
+the same file; each one stays off the site while it is empty.
+
 ## SEO after launch
 
 - [ ] Verify the site in [Google Search Console](https://search.google.com/search-console) and

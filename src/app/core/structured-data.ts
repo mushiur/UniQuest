@@ -1,4 +1,5 @@
-import { CONTACT, DESTINATION_OPTIONS, FAQS } from '../data/site';
+import { BUSINESS, CONTACT, DESTINATION_OPTIONS } from '../data/site';
+import type { ContentRef } from '../content/registry';
 import { SERVICES, ServiceInfo } from '../data/services';
 
 /** The live address of the site, without a trailing slash. Used for canonical links, sitemaps and social previews. */
@@ -14,7 +15,7 @@ export const SOCIAL_IMAGE = {
 const ORG_ID = `${SITE_URL}/#organization`;
 const WEBSITE_ID = `${SITE_URL}/#website`;
 
-export type PageKind = 'home' | 'service' | 'contact' | 'not-found';
+export type PageKind = 'home' | 'service' | 'contact' | 'country' | 'guides' | 'guide' | 'not-found';
 
 export interface PageInfo {
   kind: PageKind;
@@ -22,6 +23,7 @@ export interface PageInfo {
   title: string;
   description: string;
   service?: ServiceInfo;
+  content?: ContentRef;
 }
 
 type Node = Record<string, unknown>;
@@ -58,9 +60,13 @@ function organization(): Node {
     },
     hasMap: CONTACT.mapsHref,
     areaServed: { '@type': 'Country', name: 'Bangladesh' },
-    openingHoursSpecification: [
-      { '@type': 'OpeningHoursSpecification', dayOfWeek: hours.days, opens: hours.opens, closes: hours.closes },
-    ],
+    // Only facts the owner has confirmed (see BUSINESS and CONTACT in data/site.ts) are included.
+    ...(hours && {
+      openingHoursSpecification: [
+        { '@type': 'OpeningHoursSpecification', dayOfWeek: hours.days, opens: hours.opens, closes: hours.closes },
+      ],
+    }),
+    ...(BUSINESS.foundingYear && { foundingDate: String(BUSINESS.foundingYear) }),
     contactPoint: [
       {
         '@type': 'ContactPoint',
@@ -146,23 +152,17 @@ function webPage(page: PageInfo, type: string, extra: Node = {}): Node {
 /**
  * Schema.org data for one page, in Google's recommended JSON-LD form.
  * Test it at https://search.google.com/test/rich-results after launch.
- * The success stories are deliberately left out: Google does not show review stars a business writes about itself.
+ * Reviews and ratings are deliberately left out: Google does not show review stars a business writes about itself.
  */
 export function structuredData(page: PageInfo): Node | null {
   if (page.kind === 'not-found') return null;
   const home = { name: 'Home', url: `${SITE_URL}/` };
   const graph: Node[] = [organization(), website()];
 
+  // The FAQs stay visible on the pages, but are not marked up as FAQPage: since 2023 Google shows FAQ
+  // rich results only for well-known government and health sites.
   if (page.kind === 'home') {
-    graph.push(
-      webPage(page, 'FAQPage', {
-        mainEntity: FAQS.map((f) => ({
-          '@type': 'Question',
-          name: f.question,
-          acceptedAnswer: { '@type': 'Answer', text: f.answer },
-        })),
-      }),
-    );
+    graph.push(webPage(page, 'WebPage'));
   } else if (page.kind === 'service' && page.service) {
     const s = page.service;
     graph.push(
@@ -185,6 +185,43 @@ export function structuredData(page: PageInfo): Node | null {
       webPage(page, 'ContactPage', { breadcrumb: { '@id': `${page.url}#breadcrumb` } }),
       breadcrumbs(page, [home, { name: 'Contact', url: page.url }]),
     );
+  } else if (page.kind === 'guides') {
+    graph.push(
+      webPage(page, 'CollectionPage', { breadcrumb: { '@id': `${page.url}#breadcrumb` } }),
+      breadcrumbs(page, [home, { name: 'Guides', url: page.url }]),
+    );
+  } else if (page.content) {
+    const c = page.content.content;
+    const dates = {
+      ...(c.published && { datePublished: c.published }),
+      ...(c.updated && { dateModified: c.updated }),
+    };
+    const citation = c.sources.map((src) => ({ '@type': 'CreativeWork', name: src.title, url: src.url, publisher: src.publisher }));
+    if (page.content.kind === 'country') {
+      graph.push(
+        webPage(page, 'WebPage', { breadcrumb: { '@id': `${page.url}#breadcrumb` }, ...dates, citation }),
+        breadcrumbs(page, [home, { name: c.h1, url: page.url }]),
+      );
+    } else {
+      graph.push(
+        webPage(page, 'WebPage', { breadcrumb: { '@id': `${page.url}#breadcrumb` }, mainEntity: { '@id': `${page.url}#article` } }),
+        breadcrumbs(page, [home, { name: 'Guides', url: `${SITE_URL}/guides` }, { name: c.h1, url: page.url }]),
+        {
+          '@type': 'Article',
+          '@id': `${page.url}#article`,
+          headline: c.h1,
+          description: c.metaDescription,
+          image: SOCIAL_IMAGE.url,
+          // The organisation is the author: no named person is shown unless UniQuest provides one.
+          author: { '@id': ORG_ID },
+          publisher: { '@id': ORG_ID },
+          mainEntityOfPage: { '@id': `${page.url}#webpage` },
+          inLanguage: 'en',
+          ...dates,
+          citation,
+        },
+      );
+    }
   }
 
   return { '@context': 'https://schema.org', '@graph': graph };

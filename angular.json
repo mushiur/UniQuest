@@ -72,7 +72,13 @@
                   "maximumError": "20kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "fileReplacements": [
+                {
+                  "replace": "src/app/content/drafts.ts",
+                  "with": "src/app/content/drafts.prod.ts"
+                }
+              ]
             },
             "development": {
               "optimization": false,

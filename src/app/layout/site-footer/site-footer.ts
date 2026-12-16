@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { CONTACT } from '../../data/site';
+import { countryPath } from '../../content/registry';
+import { CONTACT, DESTINATIONS, SHOW, STORIES } from '../../data/site';
 import { SERVICES } from '../../data/services';
 import { Icon } from '../../shared/icon';
 
@@ -13,7 +14,9 @@ import { Icon } from '../../shared/icon';
 })
 export class SiteFooter {
   protected readonly contact = CONTACT;
+  protected readonly show = { stories: SHOW.stories && STORIES.length > 0 };
   protected readonly services = SERVICES;
   protected readonly year = new Date().getFullYear();
-  protected readonly destinations = ['USA', 'United Kingdom', 'Canada', 'Australia'];
+  protected readonly destinations = ['US', 'UK', 'CA', 'AU'].map((code) => DESTINATIONS.find((d) => d.code === code)!);
+  protected readonly countryPath = countryPath;
 }

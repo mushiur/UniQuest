@@ -1,0 +1,136 @@
+@let p = page();
+@let c = p.content;
+
+@if (!approved()) {
+  <div class="draft" role="status">
+    <div class="container">
+      <strong>Draft, not published.</strong> This page is visible only in local preview. It goes live after an
+      authorised UniQuest representative reviews it and sets <code>review.status</code> to <code>'approved'</code>.
+    </div>
+  </div>
+}
+
+<!-- Hero -->
+<section class="hero rings" aria-labelledby="page-title">
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <nav class="breadcrumb enter" style="--d: 0.05s" aria-label="Breadcrumb">
+        <a routerLink="/">Home</a><span aria-hidden="true">/</span>
+        @if (p.kind === 'country') {
+          <a routerLink="/" fragment="destinations">Destinations</a>
+        } @else {
+          <a routerLink="/guides">Guides</a>
+        }
+        <span aria-hidden="true">/</span><span aria-current="page">{{ c.h1 }}</span>
+      </nav>
+      <span class="pill enter" style="--d: 0.12s">
+        @if (p.kind === 'country') {
+          <img class="pill__flag" [src]="flagSrc(p.content.code)" alt="" width="22" height="15" />
+          Country guide
+        } @else {
+          <span class="pill__icon"><svg uqIcon="file" [size]="13"></svg></span>
+          {{ p.content.category }}
+        }
+      </span>
+      <h1 id="page-title" class="hero__title enter" style="--d: 0.2s">{{ c.h1 }}</h1>
+      <p class="hero__lead enter" style="--d: 0.3s">{{ c.lead }}</p>
+      <p class="meta enter" style="--d: 0.35s">
+        @if (c.updated) {
+          <span>Updated <time [attr.datetime]="c.updated">{{ formatDate(c.updated) }}</time></span>
+        }
+        @if (approved()) {
+          <span>Reviewed by {{ c.review.reviewedBy }}</span>
+        }
+        <span>Sources: official pages, listed below</span>
+      </p>
+      <div class="btn-row enter" style="--d: 0.4s">
+        <a class="btn btn--sky" routerLink="/contact">Book a consultation<svg uqIcon="arrow" [size]="18"></svg></a>
+        <a class="btn btn--outline" [href]="contact.whatsappHref" target="_blank" rel="noopener"><svg uqIcon="chat" [size]="18"></svg>WhatsApp us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Article -->
+<section class="section" aria-label="{{ c.h1 }}">
+  <div class="container">
+    <div class="prose">
+      @for (sec of c.sections; track sec.heading; let i = $index) {
+        <section class="prose__section" [attr.aria-labelledby]="'sec-' + i" uqReveal>
+          <h2 class="prose__heading" [id]="'sec-' + i">{{ sec.heading }}</h2>
+          @for (para of sec.paragraphs ?? []; track $index) {
+            <p class="text">{{ para }}</p>
+          }
+          @if (sec.bullets?.length) {
+            <ul class="checklist">
+              @for (b of sec.bullets; track $index) {
+                <li><span class="checklist__tick"><svg uqIcon="check" [size]="14"></svg></span>{{ b }}</li>
+              }
+            </ul>
+          }
+          @if (sec.note) {
+            <p class="note"><svg uqIcon="info" [size]="20"></svg>{{ sec.note }}</p>
+          }
+        </section>
+      }
+
+      @if (service(); as s) {
+        <a class="card related" [routerLink]="['/services', s.slug]" uqReveal>
+          <span class="tile card__tile"><svg [uqIcon]="s.icon" [size]="28"></svg></span>
+          <span>
+            <span class="eyebrow">How UniQuest helps</span>
+            <span class="card__title">{{ s.name }}</span>
+            <span class="text card__text">{{ s.summary }}</span>
+            <span class="text-link">View the service<svg uqIcon="arrow" [size]="16"></svg></span>
+          </span>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+@if (c.faqs.length) {
+  <section class="section section--light" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-head" uqReveal>
+        <span class="eyebrow">FAQ</span>
+        <h2 id="faq-title" class="title">Common questions</h2>
+      </div>
+      <app-faq-list class="faq-block" [items]="c.faqs" idPrefix="content-faq" />
+    </div>
+  </section>
+}
+
+<!-- Sources -->
+<section class="section" aria-labelledby="sources-title">
+  <div class="container">
+    <div class="prose prose--tight">
+    <h2 id="sources-title" class="prose__heading">Sources</h2>
+    <p class="text">
+      Rules, fees and amounts change. We check every figure on this page against the official pages below. Always
+      confirm the latest version on the official site before you apply.
+    </p>
+    <ol class="sources">
+      @for (src of c.sources; track src.url) {
+        <li>
+          <a [href]="src.url" target="_blank" rel="noopener">{{ src.title }}</a>
+          <span class="sources__meta">{{ src.publisher }} · checked {{ formatDate(src.checked) }}</span>
+        </li>
+      }
+    </ol>
+    </div>
+  </div>
+</section>
+
+<!-- Call to action -->
+<section class="section rings cta" aria-labelledby="cta-title">
+  <div class="container cta__inner" uqReveal>
+    <h2 id="cta-title" class="title title--light">Plan your next step with a counsellor</h2>
+    <p class="lead lead--light">Talk to a UniQuest counsellor in Dhaka. Call us, message us on WhatsApp or book a consultation.</p>
+    <div class="btn-row cta__buttons">
+      <a class="btn btn--sky" routerLink="/contact">Book a consultation<svg uqIcon="arrow" [size]="18"></svg></a>
+      <a class="btn btn--outline" [href]="contact.phoneHref"><svg uqIcon="phone" [size]="18"></svg>Call {{ contact.phone }}</a>
+    </div>
+  </div>
+</section>

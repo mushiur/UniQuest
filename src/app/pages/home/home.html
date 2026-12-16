@@ -2,16 +2,20 @@
 <section class="hero rings" aria-labelledby="hero-title">
   <div class="container hero__inner">
     <div class="hero__copy">
-      <span class="pill enter" style="--d: 0.05s">
-        <span class="pill__icon"><svg uqIcon="cap" [size]="13"></svg></span>
-        Study &amp; Migration Consultancy in Dhaka
-      </span>
-      <h1 id="hero-title" class="hero__title hero__title--xl enter" style="--d: 0.15s">
-        Study. Work.<br />Settle. <span class="text-sky">Succeed.</span>
+      <!-- One h1 holds the keyword line (shown as the pill) and the tagline; it lays out exactly like before. -->
+      <h1 id="hero-title" class="hero__heading">
+        <span class="pill enter" style="--d: 0.05s">
+          <span class="pill__icon"><svg uqIcon="cap" [size]="13"></svg></span>
+          Education Consultancy in Bangladesh<span class="visually-hidden">:</span>
+        </span>
+        <span class="hero__title hero__title--xl enter enter--solid" style="--d: 0.15s">
+          Study. Work.<br />Settle. <span class="text-sky">Succeed.</span>
+        </span>
       </h1>
       <p class="hero__lead enter" style="--d: 0.25s">
-        Trusted support from Dhaka to your global future. UniQuest guides students, professionals and families
-        through admissions, visas, embassy appointments and air travel, all under one roof.
+        UniQuest Education Ltd. is a study abroad and migration consultancy in Dhaka. We guide students, professionals
+        and families from Bangladesh through university admission, student visas, embassy appointments and air
+        travel, all under one roof.
       </p>
       <div class="btn-row enter" style="--d: 0.35s">
         <a class="btn btn--sky" routerLink="/" fragment="contact">Book a consultation<svg uqIcon="arrow" [size]="18"></svg></a>
@@ -62,10 +66,10 @@
   <div class="container">
     <div class="section-head" uqReveal>
       <span class="eyebrow">What we do</span>
-      <h2 id="services-title" class="title">Everything your move abroad needs, handled by one team</h2>
+      <h2 id="services-title" class="title">Study abroad, visa and migration services, handled by one team</h2>
       <p class="lead">
-        Four services that cover the whole journey, so you never have to juggle separate agents for admission, visa,
-        embassy and flights.
+        Four services that cover the whole journey from Bangladesh, so you never have to juggle separate agents for
+        admission, visa, embassy and flights.
       </p>
     </div>
     <div class="grid" style="--min: 260px">
@@ -89,7 +93,7 @@
     <div class="destinations__head" uqReveal>
       <div class="section-head">
         <span class="eyebrow eyebrow--light">Destinations</span>
-        <h2 id="destinations-title" class="title title--light">13 countries. One trusted partner.</h2>
+        <h2 id="destinations-title" class="title title--light">Study in 13 countries from Bangladesh</h2>
       </div>
       <p class="lead lead--light">
         Study, work and settlement routes across North America, Europe, Oceania and Asia, planned with a counsellor
@@ -98,14 +102,29 @@
     </div>
     <ul class="grid destinations__grid" style="--min: 150px; --gap: 16px">
       @for (d of destinations; track d.code; let i = $index) {
-        <li class="dest" [uqReveal]="(i % 7) * 50">
-          <span class="dest__top" aria-hidden="true">
-            <img class="dest__flag" [src]="flagSrc(d.code)" alt="" width="72" height="48" loading="lazy" />
-            <span class="dest__code">{{ d.code }}</span>
-          </span>
-          <span class="dest__name">{{ d.name }}</span>
-          <span class="dest__region">{{ d.region }}</span>
-        </li>
+        @let path = countryPath(d.code);
+        @if (path) {
+          <!-- Published country page: the tile links to it. -->
+          <li [uqReveal]="(i % 7) * 50">
+            <a class="dest" [routerLink]="path">
+              <span class="dest__top" aria-hidden="true">
+                <img class="dest__flag" [src]="flagSrc(d.code)" alt="" width="72" height="48" loading="lazy" />
+                <span class="dest__code">{{ d.code }}</span>
+              </span>
+              <span class="dest__name">{{ d.name }}</span>
+              <span class="dest__region">{{ d.region }}</span>
+            </a>
+          </li>
+        } @else {
+          <li class="dest" [uqReveal]="(i % 7) * 50">
+            <span class="dest__top" aria-hidden="true">
+              <img class="dest__flag" [src]="flagSrc(d.code)" alt="" width="72" height="48" loading="lazy" />
+              <span class="dest__code">{{ d.code }}</span>
+            </span>
+            <span class="dest__name">{{ d.name }}</span>
+            <span class="dest__region">{{ d.region }}</span>
+          </li>
+        }
       }
       <li [uqReveal]="300">
         <a class="dest dest--cta" routerLink="/" fragment="contact">
@@ -122,22 +141,31 @@
 <section id="about" class="section" aria-labelledby="about-title">
   <div class="container split">
     <div class="about__media" style="--basis: 520px" uqReveal>
-      <img
-        class="about__image"
-        src="images/uniquest-cover.jpg"
-        width="1600"
-        height="817"
-        loading="lazy"
-        alt="UniQuest Education Ltd. banner: Study. Work. Settle. Succeed., listing the 13 destination countries"
-      />
-      <div class="grid" style="--min: 200px; --gap: 16px">
-        @for (s of stats; track s.label) {
-          <div class="stat">
-            <span class="stat__value">{{ s.value }}</span>
-            <span class="stat__label">{{ s.label }}</span>
-          </div>
-        }
-      </div>
+      <picture>
+        <source
+          type="image/webp"
+          srcset="images/uniquest-cover-640.webp 640w, images/uniquest-cover-1040.webp 1040w, images/uniquest-cover-1600.webp 1600w"
+          sizes="(max-width: 600px) calc(100vw - 32px), 600px"
+        />
+        <img
+          class="about__image"
+          src="images/uniquest-cover.jpg"
+          width="1600"
+          height="817"
+          loading="lazy"
+          alt="UniQuest Education Ltd. banner: Study. Work. Settle. Succeed., listing the 13 destination countries"
+        />
+      </picture>
+      @if (showStats) {
+        <div class="grid" style="--min: 200px; --gap: 16px">
+          @for (s of stats; track s.label) {
+            <div class="stat">
+              <span class="stat__value">{{ s.value }}</span>
+              <span class="stat__label">{{ s.label }}</span>
+            </div>
+          }
+        </div>
+      }
     </div>
     <div class="about__copy" [uqReveal]="120">
       <span class="eyebrow">Why UniQuest</span>
@@ -189,7 +217,8 @@
   </div>
 </section>
 
-<!-- Success stories -->
+<!-- Success stories: hidden until real stories are published with permission (SHOW.stories in data/site.ts) -->
+@if (showStories) {
 <section id="stories" class="section" aria-labelledby="stories-title">
   <div class="container">
     <div class="section-head" uqReveal>
@@ -267,6 +296,7 @@
     </div>
   </div>
 </section>
+}
 
 <!-- FAQ -->
 <section id="faq" class="section section--light" aria-labelledby="faq-title">
@@ -278,25 +308,7 @@
       <a class="btn btn--navy" [href]="contact.whatsappHref" target="_blank" rel="noopener"><svg uqIcon="chat" [size]="18"></svg>Ask on WhatsApp</a>
     </div>
     <div class="faq__list" style="--basis: 560px">
-      @for (f of faqs; track f.question; let i = $index) {
-        <div class="faq" uqReveal>
-          <h3>
-            <button
-              type="button"
-              class="faq__q"
-              [attr.aria-expanded]="openFaq() === i"
-              [attr.aria-controls]="'faq-a-' + i"
-              (click)="toggleFaq(i)"
-            >
-              {{ f.question }}
-              <span class="faq__icon" [class.faq__icon--open]="openFaq() === i" aria-hidden="true"></span>
-            </button>
-          </h3>
-          @if (openFaq() === i) {
-            <p class="faq__a text" [id]="'faq-a-' + i">{{ f.answer }}</p>
-          }
-        </div>
-      }
+      <app-faq-list [items]="faqs" idPrefix="faq" />
     </div>
   </div>
 </section>

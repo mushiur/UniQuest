@@ -1,16 +1,19 @@
-import { Injectable } from '@angular/core';
+import { DOCUMENT, Injectable, inject } from '@angular/core';
 
 /**
- * The first page a visitor opens waits for the loader to fade before its entrance
- * animation plays. Pages opened later animate straight away.
+ * Delay before a page's entrance animation starts.
+ * When the full screen loader is showing (pages rendered in the browser), the first page waits for it to
+ * fade. Prerendered pages have no loader, so they animate straight away; later pages always do.
+ * The loader is removed before any page is created (see Loader), so the server and the browser agree.
  */
 @Injectable({ providedIn: 'root' })
 export class EnterOffset {
+  private readonly doc = inject(DOCUMENT);
   private first = true;
 
   take(): string {
-    const offset = this.first ? '0.85s' : '0s';
+    const waitForLoader = this.first && !!this.doc.getElementById('boot-loader');
     this.first = false;
-    return offset;
+    return waitForLoader ? '0.85s' : '0s';
   }
 }

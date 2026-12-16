@@ -29,9 +29,13 @@ Facebook and LinkedIn see the full text and tags without running JavaScript. The
 no Node server is needed. After `ng build`, `scripts/postbuild.mjs` writes `sitemap.xml` and `404.html`.
 
 **Vercel** (current hosting) reads `vercel.json`: it builds with `npm run build`, serves
-`dist/uniquest-website/browser`, redirects `/page/` to `/page` and `www.uniquestbd.com` to `uniquestbd.com`, and
-answers unknown addresses with `404.html` and a real 404 status. In the Vercel dashboard, also set
-`uniquestbd.com` as the primary domain (Settings → Domains) with `www` redirecting to it.
+`dist/uniquest-website/browser`, redirects `/page/` to `/page`, and answers unknown addresses with `404.html` and a
+real 404 status.
+
+The www → non-www redirect lives **only** in the Vercel dashboard (Settings → Domains), never in `vercel.json`:
+`uniquestbd.com` is connected to Production with no redirect, and `www.uniquestbd.com` redirects to it (301).
+Vercel upgrades HTTP to HTTPS by itself. Adding a host redirect to `vercel.json` as well can create a redirect loop
+if the dashboard ever points the other way.
 
 ## Where to change things
 
@@ -102,5 +106,5 @@ src/
   main.server.ts           Entry used at build time to prerender each page
 scripts/postbuild.mjs      Writes sitemap.xml and 404.html after the build
 public/                    Images, icons, robots.txt, site.webmanifest
-vercel.json                Vercel build, redirects, 404 and caching
+vercel.json                Vercel build, output folder, trailing slash, caching
 ```

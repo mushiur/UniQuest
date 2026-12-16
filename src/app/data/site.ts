@@ -5,6 +5,13 @@ export const CONTACT = {
   company: 'UniQuest Education Ltd.',
   addressShort: "Bari Momen's Heights, Plot 157, Road 12, Dhaka 1213",
   addressFull: "Bari Momen's Heights, Plot 157, Road 12, Dhaka 1213, Bangladesh",
+  /** The same address split into parts, used for Google's business info (structured data). */
+  postal: {
+    street: "Bari Momen's Heights, Plot 157, Road 12",
+    locality: 'Dhaka',
+    postalCode: '1213',
+    countryCode: 'BD',
+  },
   phone: '01787-228778',
   phoneHref: 'tel:+8801787228778',
   whatsapp: '+880 1556-433539',
@@ -18,8 +25,14 @@ export const CONTACT = {
   messengerHref: '',
   website: 'uniquestbd.com',
   websiteHref: 'https://uniquestbd.com',
-  // TODO: sample office hours; replace with the real ones
+  // TODO: sample office hours; replace with the real ones (and update `openingHours` below to match)
   officeHours: 'Sat–Thu, 10:00 AM – 7:00 PM',
+  /** The same hours in machine-readable form, used for Google's business info (structured data). */
+  openingHours: {
+    days: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+    opens: '10:00',
+    closes: '19:00',
+  },
   mapsHref:
     "https://www.google.com/maps/search/?api=1&query=Bari+Momen's+Heights+Plot+157+Road+12+Dhaka+1213",
 };

@@ -13,6 +13,10 @@ export interface ServiceInfo {
   icon: IconName;
   /** One line used on cards that link to this service. */
   summary: string;
+  /** Search result title (before the brand), around 40–55 characters. */
+  metaTitle: string;
+  /** Search result and social preview text, around 140–160 characters. */
+  metaDescription: string;
   lead: string;
   journey: JourneyStep[];
   glance: { label: string; value: string }[];
@@ -34,6 +38,9 @@ export const SERVICES: ServiceInfo[] = [
     name: 'Study Abroad',
     icon: 'cap',
     summary: 'Course and university selection, applications, offer letters and student visa files for 13 destinations.',
+    metaTitle: 'Study Abroad Consultancy in Dhaka',
+    metaDescription:
+      'Study abroad from Bangladesh with UniQuest, Dhaka: university selection, admission, offer letters and student visa files for USA, UK, Canada, Australia and Europe.',
     lead: 'Find the right course and university in one of 13 countries. We handle the applications, offer letter follow-up and student visa file with you, step by step.',
     journey: [
       { title: 'Course shortlist', text: 'Matched to your profile', icon: 'search' },
@@ -88,6 +95,9 @@ export const SERVICES: ServiceInfo[] = [
     name: 'Visa & Air Ticketing',
     icon: 'plane',
     summary: 'Visa file preparation and document review, plus air tickets booked for your travel date.',
+    metaTitle: 'Visa & Air Ticketing Service in Dhaka',
+    metaDescription:
+      'Visa file preparation, document review and air ticket booking in Dhaka. UniQuest prepares your visa application and books your flight once the visa is approved.',
     lead: 'Visa files prepared and reviewed with care, then your flight booked for the date you need once the visa is approved. One team, from paperwork to boarding pass.',
     journey: [
       { title: 'Document checklist', text: 'Made for your visa type', icon: 'list' },
@@ -142,6 +152,9 @@ export const SERVICES: ServiceInfo[] = [
     name: 'Family Migration',
     icon: 'users',
     summary: 'Spouse and dependant visa guidance so your family can join you abroad.',
+    metaTitle: 'Family & Dependant Visa from Bangladesh',
+    metaDescription:
+      'Spouse and dependant visa support from Dhaka. UniQuest prepares family migration files, relationship and sponsor documents so your family can join you abroad.',
     lead: 'Bring your spouse and children to join you abroad. We prepare dependant visa files carefully and make sure every relationship document is in order.',
     journey: [
       { title: 'Eligibility check', text: 'Who can join you', icon: 'search' },
@@ -196,6 +209,9 @@ export const SERVICES: ServiceInfo[] = [
     name: 'Embassy Date Booking',
     icon: 'calendar',
     summary: 'Embassy and visa centre appointments secured, with your file checked before the day.',
+    metaTitle: 'Embassy Appointment Date Booking in Dhaka',
+    metaDescription:
+      'Embassy and visa centre appointment booking in Dhaka. UniQuest secures your embassy date and checks your file so you arrive with every document in order.',
     lead: 'Appointment slots at embassies and visa centres can be hard to find. We book your date and make sure you arrive with a complete, well organised file.',
     journey: [
       { title: 'Slot booked', text: 'Embassy or visa centre', icon: 'calendar' },

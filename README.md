@@ -22,12 +22,16 @@ npm run build
 ```
 
 The finished website is in `dist/uniquest-website/browser`. Upload the contents of that folder to your hosting.
-Because the site uses page routes (for example `/contact`), the server must send `index.html` for any address it
-does not find:
 
-- **Netlify:** add a file `public/_redirects` containing `/*  /index.html  200`
-- **cPanel / Apache:** add an `.htaccess` file with a rewrite rule to `index.html`
-- **Vercel, Firebase Hosting:** set a rewrite of all routes to `/index.html`
+Every page is **prerendered**: the build writes a complete HTML file for each route (`index.html`,
+`contact/index.html`, `services/study-abroad/index.html`, ...), so Google and link previews on WhatsApp,
+Facebook and LinkedIn see the full text and tags without running JavaScript. The output is plain static files;
+no Node server is needed. After `ng build`, `scripts/postbuild.mjs` writes `sitemap.xml` and `404.html`.
+
+**Vercel** (current hosting) reads `vercel.json`: it builds with `npm run build`, serves
+`dist/uniquest-website/browser`, redirects `/page/` to `/page` and `www.uniquestbd.com` to `uniquestbd.com`, and
+answers unknown addresses with `404.html` and a real 404 status. In the Vercel dashboard, also set
+`uniquestbd.com` as the primary domain (Settings → Domains) with `www` redirecting to it.
 
 ## Where to change things
 
@@ -36,6 +40,9 @@ does not find:
 | Phone, WhatsApp, email, address, office hours, Messenger link | `src/app/data/site.ts` (`CONTACT`) |
 | Destinations, statistics, steps, success stories, FAQ | `src/app/data/site.ts` |
 | Service page content (included items, steps, documents) | `src/app/data/services.ts` |
+| Page titles and descriptions shown in Google | `src/app/app.routes.ts`; service pages: `metaTitle` and `metaDescription` in `src/app/data/services.ts` |
+| Search tags, social previews and structured data | `src/app/core/seo.ts`, `src/app/core/structured-data.ts` |
+| Favicon and app icons | `public/favicon.ico`, `public/icons/` |
 | Colours, fonts, spacing, shared buttons and cards | `src/styles.scss` (variables at the top) |
 | Menu and top bar | `src/app/layout/site-header/` |
 | Footer | `src/app/layout/site-footer/` |
@@ -54,10 +61,23 @@ does not find:
       `submit()` with a real request (your own API, Formspree, or a Google Sheet via Apps Script).
 - [ ] Check the map pin on the Contact page (`src/app/pages/contact/contact.html`).
 
+## SEO after launch
+
+- [ ] Verify the site in [Google Search Console](https://search.google.com/search-console) and
+      [Bing Webmaster Tools](https://www.bing.com/webmasters), paste the verification tags into `src/index.html`,
+      and submit `https://uniquestbd.com/sitemap.xml`.
+- [ ] Create or claim the **Google Business Profile** for the office, with the same name, address and phone as
+      the website. For "consultancy near me" searches in Dhaka this matters more than anything else.
+- [ ] Match `CONTACT.openingHours` in `src/app/data/site.ts` to the real hours, and add the Facebook page link.
+- [ ] Test a page with the [Rich Results Test](https://search.google.com/test/rich-results) and the
+      [Facebook Sharing Debugger](https://developers.facebook.com/tools/debug/).
+- [ ] If the domain is not `uniquestbd.com`, change `CONTACT.websiteHref`, `public/robots.txt`,
+      `scripts/postbuild.mjs` and `vercel.json`.
+
 ## How the motion works
 
-- **Loader:** `index.html` shows the logo and spinner before Angular starts; `app-loader` keeps it up for at least
-  0.8 seconds on the first visit, then fades it out.
+- **Loader:** `index.html` shows the logo and spinner before Angular starts; `app-loader` fades it out as soon as
+  the page has loaded.
 - **Page entrance:** elements with the `enter` class rise in one after another (`--d` sets each delay).
 - **Scroll reveal:** the `uqReveal` directive fades sections up as they scroll into view.
 - **Page transitions:** the router uses the View Transitions API (`withViewTransitions()` in `app.config.ts`).
@@ -72,11 +92,15 @@ src/
   app/
     app.ts                 Loader, header, page, footer
     app.routes.ts          Routes (one per service, generated from services.ts)
-    app.config.ts          Router setup: transitions, scrolling, input binding
+    app.config.ts          Router setup: transitions, scrolling, input binding, hydration, SEO
+    app.routes.server.ts   Which routes are prerendered at build time
     data/                  All text content and contact details
     layout/                Header, footer, loader
-    pages/                 Home, Service, Contact
+    pages/                 Home, Service, Contact, Not found
     shared/                Icon, scroll reveal, consultation form
-    core/                  Consultation service (form sending)
-public/images/             Logo and cover image
+    core/                  Form sending; seo.ts and structured-data.ts for search tags
+  main.server.ts           Entry used at build time to prerender each page
+scripts/postbuild.mjs      Writes sitemap.xml and 404.html after the build
+public/                    Images, icons, robots.txt, site.webmanifest
+vercel.json                Vercel build, redirects, 404 and caching
 ```

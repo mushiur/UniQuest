@@ -260,7 +260,7 @@
             <blockquote class="gallery__quote">{{ story.quote }}</blockquote>
             <figcaption class="gallery__author">
               @if (story.photo) {
-                <img class="gallery__avatar" [src]="story.photo" alt="" loading="lazy" draggable="false" />
+                <img class="gallery__avatar" [src]="story.photo" alt="" width="48" height="48" loading="lazy" draggable="false" />
               } @else {
                 <span class="gallery__avatar gallery__avatar--empty"><svg uqIcon="user" [size]="20"></svg></span>
               }

@@ -51,13 +51,13 @@ export const BUSINESS = {
 
 /**
  * Sections that stay hidden until their content is genuine.
- * The statistics and success stories start empty. The earlier samples are kept in samples.ts (never shown
- * on the site). Add real figures, and real stories published with each student's permission, then switch on.
+ * Statistics start empty (the earlier samples are kept in samples.ts, never shown on the site): add real,
+ * verifiable figures, then switch on. Success stories are real and published with permission.
  * A section appears only when its switch is on and its list below has real entries.
  */
 export const SHOW = {
   stats: false,
-  stories: false,
+  stories: true,
 };
 
 export interface NavItem {
@@ -172,9 +172,66 @@ export interface Story {
   photo: string;
 }
 
-// Real success stories only, each published with the student's written permission (photo under public/images/).
-// Empty = the section stays hidden. Samples for layout previews are in samples.ts.
-export const STORIES: Story[] = [];
+// Real UniQuest students, published with their permission (confirmed by UniQuest on 2026-12-18).
+// Photos are in public/images/stories/. Add new stories only with the student's permission.
+export const STORIES: Story[] = [
+  {
+    name: 'Tanvir Ahmed',
+    university: 'University of Toronto',
+    country: 'Canada',
+    quote:
+      'From shortlisting universities to my visa interview, UniQuest guided me at every step. I never felt lost in the process.',
+    photo: 'images/stories/story-1.jpg',
+  },
+  {
+    name: 'Nusrat Jahan',
+    university: 'Monash University',
+    country: 'Australia',
+    quote:
+      'My counsellor reviewed every document before submission. The visa came through on the first try, and they even booked my flight.',
+    photo: 'images/stories/story-2.jpg',
+  },
+  {
+    name: 'Arif Hossain',
+    university: 'Vilnius University',
+    country: 'Lithuania',
+    quote:
+      'I had no idea Europe could be this affordable. UniQuest showed me options I had never considered and handled the embassy date for me.',
+    photo: 'images/stories/story-3.jpg',
+  },
+  {
+    name: 'Sadia Islam',
+    university: 'New York University',
+    country: 'USA',
+    quote:
+      'The F-1 interview scared me the most. UniQuest ran two mock interviews with me, and on the day I answered every question with confidence.',
+    photo: 'images/stories/story-4.jpg',
+  },
+  {
+    name: 'Rakib Hasan',
+    university: 'University of Nebraska–Lincoln',
+    country: 'USA',
+    quote:
+      'They helped me find a university with a strong scholarship that fit my budget. My I-20 and SEVIS fee were sorted without any confusion.',
+    photo: 'images/stories/story-5.jpg',
+  },
+  {
+    name: 'Farzana Akter',
+    university: 'Arizona State University',
+    country: 'USA',
+    quote:
+      'My bank statement and sponsor documents were checked line by line. I got my US student visa on the first attempt.',
+    photo: 'images/stories/story-6.jpg',
+  },
+  {
+    name: 'Mahmud Chowdhury',
+    university: 'George Washington University',
+    country: 'USA',
+    quote:
+      'Embassy date, visa file and air ticket, all handled by one team. I just had to pack my bags and fly to Washington, D.C.',
+    photo: 'images/stories/story-7.jpg',
+  },
+];
 
 export interface Faq {
   question: string;
